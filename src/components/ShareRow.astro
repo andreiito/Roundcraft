@@ -14,7 +14,7 @@ const pageUrl = new URL(canonicalizePath(Astro.url.pathname), 'https://getroundc
 // would pick off the page.
 const pinUrl = 'https://www.pinterest.com/pin/create/button/?' + new URLSearchParams({
   url: pageUrl,
-  media: new URL(pattern.ogImage, 'https://getroundcraft.com').href,
+  media: new URL(pattern.pinImage, 'https://getroundcraft.com').href,
   description: L.seoDesc,
 }).toString();
 

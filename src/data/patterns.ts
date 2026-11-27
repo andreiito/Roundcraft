@@ -110,7 +110,15 @@ export interface Pattern {
    *  shape instead of one shape for all of them. */
   previewW: number;
   previewH: number;
+  /** 1200x630 for link previews. Portrait is wrong here: WhatsApp, Facebook
+   *  and the summary_large_image card this site declares all crop to about
+   *  1.91:1, so the pin render lost the top and bottom of the chart. Built by
+   *  scripts/render-og-images.py. */
   ogImage: string;
+  /** 1000x1500, the shape Pinterest wants. Separate from ogImage because the
+   *  two surfaces disagree about aspect ratio, and one field serving both is
+   *  how the save button ends up pinning a letterboxed image. */
+  pinImage: string;
   /** The pin image with the catalog URL stamped into it, for handing to the
    *  native share sheet. Null where scripts/render-share-images.py had nothing
    *  safe to write on, in which case the share rail sends text and a link
@@ -217,7 +225,10 @@ function expand(src: PatternSource): Pattern {
     preview: `/patterns/assets/${slug}-preview.png`,
     previewW: preview.w,
     previewH: preview.h,
-    ogImage: `/patterns/assets/${slug}-pin-photo.png`,
+    ogImage: hasAsset(`${slug}-og.png`)
+      ? `/patterns/assets/${slug}-og.png`
+      : `/patterns/assets/${slug}-pin-photo.png`,
+    pinImage: `/patterns/assets/${slug}-pin-photo.png`,
     shareImage: hasAsset(`${slug}-share.png`) ? `/patterns/assets/${slug}-share.png` : null,
     pdf: { en: `/patterns/assets/${slug}-en.pdf`, es: `/patterns/assets/${slug}-es.pdf` },
     rcpattern: `/patterns/assets/${slug}.rcpattern`,
