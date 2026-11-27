@@ -34,7 +34,9 @@ const ui = {
     reads as the caption of the chart above it instead of a third call to
     action. Flat and hairline-divided for the same reason: the page's real CTAs
     are pills, and a fourth pill here would compete with them. */}
-<div class="share" data-share data-url={pageUrl} data-title={pattern.name} data-text={ui.text}>
+<div class="share" data-share data-url={pageUrl} data-title={pattern.name} data-text={ui.text}
+  data-image={pattern.shareImage ?? undefined}
+  data-image-name={pattern.shareImage ? `roundcraft-${pattern.slug}.png` : undefined}>
   <button type="button" class="share-item" data-share-native
     data-track="share_native" data-track-pattern={pattern.slug}>
     <Icon name="share" size={16} stroke={1.5} />
@@ -164,20 +166,64 @@ const ui = {
       confirmCopy();
     }
 
+    // Instagram's feed and stories keep the picture and drop everything else,
+    // so the only way a repost leads anywhere is the URL stamped into the
+    // image. WhatsApp and Telegram take the link either way.
+    const imageUrl = row.dataset.image;
+    const imageName = row.dataset.imageName || 'roundcraft.png';
+    let filePromise: Promise<File | null> | null = null;
+
+    function warmFile() {
+      if (filePromise || !imageUrl) return;
+      filePromise = fetch(imageUrl)
+        .then((r) => (r.ok ? r.blob() : null))
+        .then((b) => (b ? new File([b], imageName, { type: 'image/png' }) : null))
+        .catch(() => null);
+    }
+
+    // Fetched on intent rather than on load, so a visitor who never shares pays
+    // nothing, and never inside the click handler: navigator.share needs the
+    // transient activation from that gesture, and awaiting a cold network round
+    // trip there is what spends it. Hover, focus and the start of a tap all
+    // land far enough ahead of the click.
+    ['pointerenter', 'touchstart', 'focus'].forEach((ev) =>
+      nativeBtn?.addEventListener(ev, warmFile, { passive: true, once: true }),
+    );
+
     // Where the Web Share API is missing — most desktop Chrome and Firefox —
     // this falls through to copying rather than rendering a control that does
     // nothing. Deciding at click time instead of at load keeps the row
     // identical on the server and the client, so it cannot shift the layout.
     nativeBtn?.addEventListener('click', async () => {
-      if (typeof navigator.share === 'function') {
-        try {
-          await navigator.share({ title, text, url });
-        } catch {
-          /* the user dismissed the sheet; nothing to report */
-        }
+      if (typeof navigator.share !== 'function') {
+        copyLink();
         return;
       }
-      copyLink();
+
+      warmFile();
+      // Whatever has not arrived by now is not worth stalling the sheet for.
+      const file = filePromise
+        ? await Promise.race([
+            filePromise,
+            new Promise<null>((res) => setTimeout(() => res(null), 600)),
+          ])
+        : null;
+
+      const withFile = file && navigator.canShare?.({ files: [file] })
+        ? { title, text, url, files: [file] }
+        : null;
+
+      try {
+        await navigator.share(withFile || { title, text, url });
+      } catch (err) {
+        // AbortError is the user closing the sheet. Anything else from the
+        // file payload — a browser that claims canShare and then refuses, or
+        // an activation Safari considers spent — is worth one retry on the
+        // plain link, which is the part that matters.
+        if (withFile && (err as Error)?.name !== 'AbortError') {
+          try { await navigator.share({ title, text, url }); } catch { /* dismissed */ }
+        }
+      }
     });
 
     copyBtn?.addEventListener('click', copyLink);

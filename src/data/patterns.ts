@@ -19,6 +19,18 @@ import { hardFailures } from './copyRules.mjs';
  *  Read from the file instead of stored per pattern: a number copied into JSON
  *  by hand is a number that goes stale the first time an image is re-exported.
  *  Build-time only, so this module must never reach the client. */
+/** Whether a file exists in the published assets folder. Build-time only, like
+ *  previewSize: presence on disk is the registration, so a regenerated or
+ *  deleted asset needs no second edit to stay truthful. */
+function hasAsset(file: string): boolean {
+  try {
+    readFileSync(new URL(`../../public/patterns/assets/${file}`, import.meta.url));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function previewSize(slug: string): { w: number; h: number } {
   const path = new URL(`../../public/patterns/assets/${slug}-preview.png`, import.meta.url);
   let head: Buffer;
@@ -99,6 +111,11 @@ export interface Pattern {
   previewW: number;
   previewH: number;
   ogImage: string;
+  /** The pin image with the catalog URL stamped into it, for handing to the
+   *  native share sheet. Null where scripts/render-share-images.py had nothing
+   *  safe to write on, in which case the share rail sends text and a link
+   *  instead — which is also what it does on a browser with no file support. */
+  shareImage: string | null;
   pdf: { en: string; es: string };
   rcpattern: string;
   /** Absolute URL on the andreiito.github.io host, which GitHub redirects to
@@ -201,6 +218,7 @@ function expand(src: PatternSource): Pattern {
     previewW: preview.w,
     previewH: preview.h,
     ogImage: `/patterns/assets/${slug}-pin-photo.png`,
+    shareImage: hasAsset(`${slug}-share.png`) ? `/patterns/assets/${slug}-share.png` : null,
     pdf: { en: `/patterns/assets/${slug}-en.pdf`, es: `/patterns/assets/${slug}-es.pdf` },
     rcpattern: `/patterns/assets/${slug}.rcpattern`,
     deepLinkTarget: `${IMPORT_HOST}/patterns/assets/${slug}.rcpattern`,
