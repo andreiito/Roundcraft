@@ -1,0 +1,185 @@
+---
+import Icon from './Icon.astro';
+import { canonicalizePath, type Lang } from '../i18n/utils';
+import { type Pattern } from '../data/patterns';
+
+interface Props { lang: Lang; pattern: Pattern; }
+const { lang, pattern } = Astro.props;
+const L = pattern.locales[lang];
+
+const pageUrl = new URL(canonicalizePath(Astro.url.pathname), 'https://getroundcraft.com').href;
+
+// A plain share link, not Pinterest's pinit.js: no third-party script, no
+// cookies, and the vertical pin image instead of whichever picture Pinterest
+// would pick off the page.
+const pinUrl = 'https://www.pinterest.com/pin/create/button/?' + new URLSearchParams({
+  url: pageUrl,
+  media: new URL(pattern.ogImage, 'https://getroundcraft.com').href,
+  description: L.seoDesc,
+}).toString();
+
+const ui = {
+  en: {
+    share: 'Share', pin: 'Pinterest', copy: 'Copy link', copied: 'Link copied',
+    text: `${pattern.name}: a free tapestry crochet pattern from RoundCraft.`,
+  },
+  es: {
+    share: 'Compartir', pin: 'Pinterest', copy: 'Copiar enlace', copied: 'Enlace copiado',
+    text: `${pattern.name}: un patrón de crochet tapestry gratis de RoundCraft.`,
+  },
+}[lang];
+---
+
+{/* The rail is locked to the hero's 420px rather than the column width, so it
+    reads as the caption of the chart above it instead of a third call to
+    action. Flat and hairline-divided for the same reason: the page's real CTAs
+    are pills, and a fourth pill here would compete with them. */}
+<div class="share" data-share data-url={pageUrl} data-title={pattern.name} data-text={ui.text}>
+  <button type="button" class="share-item" data-share-native
+    data-track="share_native" data-track-pattern={pattern.slug}>
+    <Icon name="share" size={16} stroke={1.5} />
+    <span>{ui.share}</span>
+  </button>
+
+  <a class="share-item" href={pinUrl} target="_blank" rel="noopener"
+    data-track="pinterest_save" data-track-pattern={pattern.slug}>
+    <Icon name="pin" size={16} stroke={1.5} />
+    <span>{ui.pin}</span>
+  </a>
+
+  <button type="button" class="share-item" data-share-copy
+    data-track="share_copy" data-track-pattern={pattern.slug}>
+    <span class="share-ico">
+      <Icon name="link" size={16} stroke={1.5} class="ico-rest" />
+      <Icon name="check" size={16} stroke={1.9} class="ico-done" />
+    </span>
+    {/* Both labels share one grid cell, so the cell is as wide as the longer of
+        the two and swapping them cannot shift the row. The page sits at CLS 0
+        and this is the only element here that changes its text. */}
+    <span class="share-swap">
+      <span class="lbl-rest">{ui.copy}</span>
+      <span class="lbl-done" aria-hidden="true">{ui.copied}</span>
+    </span>
+  </button>
+
+  <span class="share-live" aria-live="polite" data-share-live></span>
+</div>
+
+<style>
+  .share {
+    display: flex;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .share-item {
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    padding: 0.72rem 0.3rem;
+    background: none;
+    border: 0;
+    border-left: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    font-weight: 550;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+  .share-item:first-child { border-left: 0; }
+
+  /* No lift on hover: the pill CTAs own that gesture. This one stays put and
+     just warms up, which is what keeps the two families of control distinct. */
+  .share-item:hover { color: var(--clay); background: var(--clay-wash); }
+  .share-item:active { color: var(--clay-deep); }
+  .share-item :global(.icon) { color: var(--clay); opacity: 0.85; }
+  .share-item:hover :global(.icon) { opacity: 1; }
+
+  .share-ico { display: grid; place-items: center; }
+  .share-ico > :global(*) { grid-area: 1 / 1; }
+  .share-swap { display: grid; }
+  .share-swap > * { grid-area: 1 / 1; text-align: center; }
+
+  .ico-done, .lbl-done { opacity: 0; }
+  .ico-rest, .lbl-rest, .ico-done, .lbl-done { transition: opacity var(--dur) var(--ease); }
+  .is-done .ico-rest, .is-done .lbl-rest { opacity: 0; }
+  .is-done .ico-done, .is-done .lbl-done { opacity: 1; }
+  .is-done { color: var(--clay); }
+
+  .share-live {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0; border: 0;
+    overflow: hidden; clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 360px) {
+    .share-item { font-size: 0.76rem; gap: 0.35em; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-share]').forEach((row) => {
+    const url = row.dataset.url || location.href;
+    const title = row.dataset.title || document.title;
+    const text = row.dataset.text || '';
+    const live = row.querySelector<HTMLElement>('[data-share-live]');
+    const copyBtn = row.querySelector<HTMLElement>('[data-share-copy]');
+    const nativeBtn = row.querySelector<HTMLElement>('[data-share-native]');
+
+    let timer: ReturnType<typeof setTimeout>;
+    function confirmCopy() {
+      if (!copyBtn) return;
+      copyBtn.classList.add('is-done');
+      if (live) live.textContent = copyBtn.querySelector('.lbl-done')?.textContent || '';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        copyBtn.classList.remove('is-done');
+        if (live) live.textContent = '';
+      }, 2200);
+    }
+
+    async function copyLink() {
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        // Safari below 13.1 and any non-secure context have no async clipboard.
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch { /* nothing left to try */ }
+        ta.remove();
+      }
+      confirmCopy();
+    }
+
+    // Where the Web Share API is missing — most desktop Chrome and Firefox —
+    // this falls through to copying rather than rendering a control that does
+    // nothing. Deciding at click time instead of at load keeps the row
+    // identical on the server and the client, so it cannot shift the layout.
+    nativeBtn?.addEventListener('click', async () => {
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share({ title, text, url });
+        } catch {
+          /* the user dismissed the sheet; nothing to report */
+        }
+        return;
+      }
+      copyLink();
+    });
+
+    copyBtn?.addEventListener('click', copyLink);
+  });
+</script>
