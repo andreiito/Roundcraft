@@ -32,12 +32,12 @@ function hasAsset(file: string): boolean {
 }
 
 function previewSize(slug: string): { w: number; h: number } {
-  const path = new URL(`../../public/patterns/assets/${slug}-preview.png`, import.meta.url);
+  const path = new URL(`../../public/patterns/assets/${slug}-tapestry-crochet-pattern.png`, import.meta.url);
   let head: Buffer;
   try {
     head = readFileSync(path).subarray(0, 24);
   } catch {
-    throw new Error(`Missing preview image for "${slug}": expected public/patterns/assets/${slug}-preview.png`);
+    throw new Error(`Missing preview image for "${slug}": expected public/patterns/assets/${slug}-tapestry-crochet-pattern.png`);
   }
   // PNG: 8-byte signature, then the IHDR chunk, whose width and height are the
   // two big-endian uint32s at offsets 16 and 20.
@@ -222,7 +222,7 @@ function expand(src: PatternSource): Pattern {
   const preview = previewSize(slug);
   return {
     ...src,
-    preview: `/patterns/assets/${slug}-preview.png`,
+    preview: `/patterns/assets/${slug}-tapestry-crochet-pattern.png`,
     previewW: preview.w,
     previewH: preview.h,
     ogImage: hasAsset(`${slug}-og.png`)

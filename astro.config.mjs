@@ -67,7 +67,7 @@ function patternImage(rawUrl) {
   const name = PATTERN_NAMES[slug];
   if (!name) return undefined;
   return [{
-    url: `https://getroundcraft.com/patterns/assets/${slug}-preview.png`,
+    url: `https://getroundcraft.com/patterns/assets/${slug}-tapestry-crochet-pattern.png`,
     caption: es
       ? `Gráfico de tapestry crochet gratis: ${name}`
       : `Free tapestry crochet pattern chart: ${name}`,

@@ -18,7 +18,7 @@ survives. Nothing else: the shapes run from 19x53 to 59x38, so the layout has
 to hold a sliver and a wide block equally well, and anything more would have to
 move per pattern.
 
-Source is <slug>-preview.png, the flat art with no grid, border or lettering,
+Source is <slug>-tapestry-crochet-pattern.png, the flat art with no grid, border or lettering,
 which is the only render that can be reframed without showing a seam. English
 only, matching the pin copy, for the same reason recorded there: one image
 reaches a global audience and the localised wording is already in the meta
@@ -115,7 +115,7 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, font, max_w: float) -> list[str]:
 
 
 def render(slug: str, name: str, check: bool) -> str:
-    src = ASSETS / f'{slug}-preview.png'
+    src = ASSETS / f'{slug}-tapestry-crochet-pattern.png'
     if not src.exists():
         return 'no preview'
     if check:

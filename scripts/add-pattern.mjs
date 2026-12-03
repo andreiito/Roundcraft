@@ -173,15 +173,15 @@ for (const j of jobs) {
 
 // The catalog preview is a plain chart render, so there is no reason to make
 // one by hand: the chart is in the file we just installed.
-const previewDst = join(ASSETS, `${slug}-preview.png`);
+const previewDst = join(ASSETS, `${slug}-tapestry-crochet-pattern.png`);
 if (previewOverride) {
   if (!dryRun) copyFileSync(resolve(previewOverride), previewDst);
-  console.log(`  ${existsSync(previewDst) ? 'replace' : 'add'}  ${slug}-preview.png (from --preview)`);
+  console.log(`  ${existsSync(previewDst) ? 'replace' : 'add'}  ${slug}-tapestry-crochet-pattern.png (from --preview)`);
 } else {
   const png = renderChartPng(pattern);
   const same = existsSync(previewDst) && digest(previewDst) === createHash('sha256').update(png).digest('hex');
   if (!dryRun && !same) writeFileSync(previewDst, png);
-  console.log(`  ${same ? 'same   ' : existsSync(previewDst) ? 'replace' : 'add    '}  ${slug}-preview.png (rendered)`);
+  console.log(`  ${same ? 'same   ' : existsSync(previewDst) ? 'replace' : 'add    '}  ${slug}-tapestry-crochet-pattern.png (rendered)`);
 }
 
 const index = JSON.parse(readFileSync(INDEX, 'utf8'));
@@ -201,7 +201,7 @@ const meta = {
   width: payload.width,
   height: payload.height,
   colors,
-  preview: `${HOST}/patterns/assets/${slug}-preview.png`,
+  preview: `${HOST}/patterns/assets/${slug}-tapestry-crochet-pattern.png`,
   rcpattern: `${HOST}/patterns/assets/${slug}.rcpattern`,
   sha256,
   page: `${HOST}/patterns/${slug}.html`,
