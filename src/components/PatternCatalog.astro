@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import OpenInApp from './OpenInApp.astro';
 import { useTranslations, localizedPath, type Lang } from '../i18n/utils';
 import { playUrl } from '../data/site';
-import { patterns, activeTags, TAGS } from '../data/patterns';
+import { patterns, activeTags, chartAlt, TAGS } from '../data/patterns';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -132,7 +132,7 @@ const haystack = (slug: string) => {
           <a class="pc-media" href={detailHref(p.slug)}>
             <span class="pill-tag free">{copy.free}</span>
             <img src={p.preview} width={p.previewW} height={p.previewH} loading="lazy" decoding="async"
-              alt={`Tapestry crochet chart: ${p.name}`} />
+              alt={chartAlt(p.name, lang)} />
           </a>
           <div class="pc-body">
             <h2><a href={detailHref(p.slug)}>{p.name}</a></h2>

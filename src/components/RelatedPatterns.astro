@@ -1,6 +1,6 @@
 ---
 import { localizedPath, type Lang } from '../i18n/utils';
-import { related, SERIES, type Pattern } from '../data/patterns';
+import { chartAlt, related, SERIES, type Pattern } from '../data/patterns';
 
 interface Props { lang: Lang; pattern: Pattern; }
 const { lang, pattern } = Astro.props;
@@ -32,7 +32,7 @@ const groups = [
           <a href={href(p.slug)} data-track="related_pattern" data-track-pattern={p.slug}>
             <img src={p.preview} width={p.previewW} height={p.previewH}
               loading="lazy" decoding="async"
-              alt={`Tapestry crochet chart: ${p.name}`} />
+              alt={chartAlt(p.name, lang)} />
             <span class="rel-name">{p.name}</span>
             <span class="rel-meta">{p.meta[lang]}</span>
           </a>

@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs';
+
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
@@ -31,6 +33,48 @@ function withCanonicalSlash(rawUrl) {
   return url.href;
 }
 
+/** Slug -> display name, read straight off the pattern JSON. This file is
+ *  loaded before the TS pipeline exists, so it cannot import src/data/patterns,
+ *  but the JSON it is built from is plain enough to read twice. */
+const PATTERN_NAMES = Object.fromEntries(
+  readdirSync(new URL('./src/data/patterns/', import.meta.url))
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => {
+      const d = JSON.parse(
+        readFileSync(new URL(`./src/data/patterns/${f}`, import.meta.url), 'utf8'),
+      );
+      return [d.slug, d.name];
+    }),
+);
+
+/** Image sitemap entries for a pattern page.
+ *
+ *  Search Console, 2026-12-03: Google Images carried 137 impressions and zero
+ *  clicks at an average position of 66, and its queries are the generic Spanish
+ *  ones web search never sees — "tapestry crochet patrones gratis" alone is the
+ *  biggest non-brand query the site has. A site whose product is pictures of
+ *  charts was giving image search nothing to go on, so the chart is declared
+ *  here with a caption in the page's own language.
+ *
+ *  @astrojs/sitemap's SitemapItem type Picks a narrower set of fields, but the
+ *  serialize result is passed through to SitemapStream untouched and the image
+ *  namespace is on by default, so `img` is emitted. Keep the captions in step
+ *  with chartAlt() in src/data/patterns.ts. */
+function patternImage(rawUrl) {
+  const m = new URL(rawUrl).pathname.match(/^\/(es\/)?patterns\/([a-z0-9-]+)$/);
+  if (!m) return undefined;
+  const [, es, slug] = m;
+  const name = PATTERN_NAMES[slug];
+  if (!name) return undefined;
+  return [{
+    url: `https://getroundcraft.com/patterns/assets/${slug}-preview.png`,
+    caption: es
+      ? `Gráfico de tapestry crochet gratis: ${name}`
+      : `Free tapestry crochet pattern chart: ${name}`,
+    title: name,
+  }];
+}
+
 export default defineConfig({
   site: 'https://getroundcraft.com',
   // inlineStylesheets 'always': the shared bundle is ~18 KB and was a
@@ -55,6 +99,8 @@ export default defineConfig({
         if (item.links) {
           item.links = item.links.map((l) => ({ ...l, url: withCanonicalSlash(l.url) }));
         }
+        const img = patternImage(item.url);
+        if (img) item.img = img;
         return item;
       },
     }),

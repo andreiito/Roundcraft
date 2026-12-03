@@ -4,7 +4,7 @@ import AppIcon from './AppIcon.astro';
 import DeviceFrame from './DeviceFrame.astro';
 import { localizedPath, type Lang } from '../i18n/utils';
 import { playUrl, ETSY_URL, COFFEE_URL, EMAIL } from '../data/site';
-import { patterns } from '../data/patterns';
+import { chartAlt, patterns } from '../data/patterns';
 
 // Landing for the "Support this project" button in the free Tapestry Studio.
 //
@@ -53,7 +53,6 @@ const copy = {
       title: 'Explore the free patterns',
       body: 'Color chart and written instructions in English and Spanish. Download the PDF or open them straight in RoundCraft.',
       cta: 'See all patterns',
-      alt: (name: string) => `Tapestry crochet chart: ${name}`,
     },
     more: {
       title: 'Other ways to support',
@@ -105,7 +104,6 @@ const copy = {
       title: 'Explora los patrones gratuitos',
       body: 'Gráfico a color e instrucciones escritas en español e inglés. Descarga el PDF o ábrelos directo en RoundCraft.',
       cta: 'Ver todos los patrones',
-      alt: (name: string) => `Gráfico de crochet tapestry: ${name}`,
     },
     more: {
       title: 'Otras formas de apoyar',
@@ -185,7 +183,7 @@ const copy = {
       {featured.map((p) => (
         <li>
           <a href={`${patternsHref}${p.slug}`} data-track="support_pattern" data-track-pattern={p.slug}>
-            <img src={p.preview} width={p.previewW} height={p.previewH} loading="lazy" decoding="async" alt={copy.patterns.alt(p.name)} />
+            <img src={p.preview} width={p.previewW} height={p.previewH} loading="lazy" decoding="async" alt={chartAlt(p.name, lang)} />
             <span class="pat-name">{p.name}</span>
           </a>
         </li>

@@ -286,6 +286,20 @@ export const getPattern = (slug: string) => patterns.find((p) => p.slug === slug
  *
  *  Both PDFs of a pattern would otherwise collide and become "… (1).pdf", so
  *  the language is part of the name rather than a guess the browser makes. */
+/** Alt text for a chart image, in the language of the page showing it.
+ *
+ *  This was hardcoded English on the Spanish pages too. Google Images is where
+ *  the Spanish demand for these charts actually lands — "tapestry crochet
+ *  patrones gratis" is the biggest non-brand query the site has, and it is an
+ *  image query — so the one line that says what the picture is never matched
+ *  what anyone typed. Keep the technique term in both: searchers write it in
+ *  English word order even when the rest of the query is Spanish. */
+export function chartAlt(name: string, lang: Lang): string {
+  return lang === 'es'
+    ? `Gráfico de tapestry crochet gratis: ${name}`
+    : `Free tapestry crochet pattern chart: ${name}`;
+}
+
 export function downloadName(pattern: Pattern, kind: 'pdf-en' | 'pdf-es' | 'rcpattern'): string {
   const base = `RoundCraft free pattern - ${pattern.name}`;
   if (kind === 'rcpattern') return `${base}.rcpattern`;

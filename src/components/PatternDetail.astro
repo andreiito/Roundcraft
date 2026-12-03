@@ -10,7 +10,7 @@ import WrittenPattern from './WrittenPattern.astro';
 import { writtenPattern } from '../data/written';
 import { useTranslations, localizedPath, type Lang } from '../i18n/utils';
 import { playUrl } from '../data/site';
-import { downloadName, type Pattern } from '../data/patterns';
+import { chartAlt, downloadName, type Pattern } from '../data/patterns';
 
 interface Props { lang: Lang; pattern: Pattern; }
 const { lang, pattern } = Astro.props;
@@ -40,7 +40,7 @@ const ui = {
         The charts range from 320x600 to 980x660 landscape. */}
     <img class="pd-hero" src={pattern.preview} width={pattern.previewW} height={pattern.previewH}
       loading="eager" decoding="async"
-      alt={`Tapestry crochet chart: ${pattern.name}`} data-reveal />
+      alt={chartAlt(pattern.name, lang)} data-reveal />
     <ShareRow lang={lang} pattern={pattern} />
 
     <div class="pd-block card" data-reveal>
