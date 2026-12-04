@@ -5,11 +5,16 @@ import Base from '../../../layouts/Base.astro';
 const guides = (await getCollection('guides', (g) => g.data.lang === 'es' && !g.data.draft))
   .sort((a, b) => b.data.datePublished.getTime() - a.data.datePublished.getTime());
 
+// Nothing published yet means nothing worth indexing. The page still builds so
+// the route exists while guides are in review, but it stays out of search and
+// out of the sitemap until it has something on it.
+const empty = guides.length === 0;
+
 const title = 'Guías para vender tu tejido a crochet';
 const description =
   'Cuánto cobrar por tus tejidos, cuánto tarda cada pieza y cuánto hilo lleva. Guías con precios observados y las cuentas completas, no fórmulas sueltas.';
 ---
-<Base title={`${title} — RoundCraft`} description={description} lang="es" alternates={['es']}>
+<Base title={`${title} — RoundCraft`} description={description} lang="es" alternates={['es']} noindex={empty}>
   <section class="section">
     <div class="wrap wrap-narrow">
       <header class="guides-head" data-reveal>

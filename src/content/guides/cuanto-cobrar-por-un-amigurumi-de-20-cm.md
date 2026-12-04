@@ -8,6 +8,8 @@ datePublished: 2026-12-04
 dateModified: 2026-12-04
 pricesObservedOn: 2026-12-04
 campaign: amigurumi-20cm
+# Unpublished: awaiting review. Flip to false to publish.
+draft: true
 probe:
   query: "cuanto cobrar por un amigurumi de 20 cm"
   gl: mx

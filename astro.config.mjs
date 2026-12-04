@@ -33,6 +33,20 @@ function withCanonicalSlash(rawUrl) {
   return url.href;
 }
 
+/** Guides that are actually published. A guide in review is `draft: true`, so
+ *  its page is never generated, and while none is published the /guides index
+ *  has nothing on it: announcing an empty page in the sitemap invites Google to
+ *  crawl it and judge it. Read as text because this file is loaded before the
+ *  TS pipeline and cannot import the content collection. */
+const PUBLISHED_GUIDES = (() => {
+  const dir = new URL('./src/content/guides/', import.meta.url);
+  if (!existsSync(dir)) return 0;
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.md'))
+    .filter((f) => !/^draft:\s*true\s*$/m.test(readFileSync(new URL(f, dir), 'utf8')))
+    .length;
+})();
+
 /** Slug -> display name, read straight off the pattern JSON. This file is
  *  loaded before the TS pipeline exists, so it cannot import src/data/patterns,
  *  but the JSON it is built from is plain enough to read twice. */
@@ -108,6 +122,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
+      filter: (url) => PUBLISHED_GUIDES > 0 || !/\/guides(\/|$)/.test(new URL(url).pathname),
       serialize(item) {
         item.url = withCanonicalSlash(item.url);
         if (item.links) {
