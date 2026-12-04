@@ -92,10 +92,17 @@ def load_font(family: str, px: int, weight: int) -> ImageFont.FreeTypeFont:
 
 
 def read_grid(slug: str) -> tuple[int, int, list[str]]:
-    """width, height and the flat cell list out of the published .rcpattern.
+    """width, height and the cell grid of the published .rcpattern, top row first.
 
     The envelope is base64 JSON {v, p, s}; `p` is itself a JSON string, and `s`
     is the signature, which is none of this script's business.
+
+    Row 0 of the payload is the first row worked, which is the BOTTOM of the
+    finished piece, so the rows come back reversed. Taking them in payload order
+    renders the chart upside down, and a symmetrical subject hides it: of the 46
+    patterns here, three read identically either way. renderChartPng in
+    scripts/lib/pattern.mjs says this already; the first version of this script
+    was written without reading it.
     """
     src = ASSETS / f'{slug}.rcpattern'
     payload = json.loads(json.loads(base64.b64decode(src.read_text()))['p'])
@@ -103,7 +110,7 @@ def read_grid(slug: str) -> tuple[int, int, list[str]]:
     w, h = int(payload['width']), int(payload['height'])
     if len(cells) != w * h:
         raise ValueError(f'{len(cells)} cells for a {w}x{h} grid')
-    return w, h, cells
+    return w, h, [c for r in reversed(range(h)) for c in cells[r * w:(r + 1) * w]]
 
 
 def draw_tracked(draw: ImageDraw.ImageDraw, text: str, font, cx: float, y: int, fill) -> None:
