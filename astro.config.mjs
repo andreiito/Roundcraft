@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
@@ -43,7 +43,7 @@ const PATTERN_NAMES = Object.fromEntries(
       const d = JSON.parse(
         readFileSync(new URL(`./src/data/patterns/${f}`, import.meta.url), 'utf8'),
       );
-      return [d.slug, d.name];
+      return [d.slug, { name: d.name, w: d.width, h: d.height }];
     }),
 );
 
@@ -64,15 +64,29 @@ function patternImage(rawUrl) {
   const m = new URL(rawUrl).pathname.match(/^\/(es\/)?patterns\/([a-z0-9-]+)$/);
   if (!m) return undefined;
   const [, es, slug] = m;
-  const name = PATTERN_NAMES[slug];
-  if (!name) return undefined;
-  return [{
+  const p = PATTERN_NAMES[slug];
+  if (!p) return undefined;
+  const { name, w, h } = p;
+  const images = [{
     url: `https://getroundcraft.com/patterns/assets/${slug}-tapestry-crochet-pattern.png`,
     caption: es
       ? `Gráfico de tapestry crochet gratis: ${name}`
       : `Free tapestry crochet pattern chart: ${name}`,
     title: name,
   }];
+  // The gridded render answers a different query than the flat art does —
+  // "crochet tapestry grid", "diagramas patrones tapestry crochet gratis" —
+  // so both are declared rather than one standing in for the other.
+  if (existsSync(new URL(`./public/patterns/assets/${slug}-chart.png`, import.meta.url))) {
+    images.push({
+      url: `https://getroundcraft.com/patterns/assets/${slug}-chart.png`,
+      caption: es
+        ? `Gráfico de tapestry crochet de ${name}: ${w} puntos por ${h} filas`
+        : `${name} tapestry crochet chart: ${w} stitches by ${h} rows`,
+      title: name,
+    });
+  }
+  return images;
 }
 
 export default defineConfig({

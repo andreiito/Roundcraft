@@ -1,10 +1,12 @@
 ---
 import { type Lang } from '../i18n/utils';
 import { playUrl } from '../data/site';
+import { gridAlt, type Pattern } from '../data/patterns';
 import type { Written } from '../data/written';
 
-interface Props { lang: Lang; written: Written; slug: string; }
-const { lang, written, slug } = Astro.props;
+interface Props { lang: Lang; written: Written; pattern: Pattern; }
+const { lang, written, pattern } = Astro.props;
+const slug = pattern.slug;
 const { width, height, yarns, rows } = written;
 const total = width * height;
 const fmt = (n: number) => n.toLocaleString(lang === 'es' ? 'es-MX' : 'en-US');
@@ -56,6 +58,15 @@ const ui = {
   <h2 id="written-title">{ui.title}</h2>
   <p class="summary">{ui.summary}</p>
 
+  {/* The chart leads the section because that is the order the document is
+      read in: see the grid, then the yarns, then how to work it. It also keeps
+      it out of the hero, where the flat art carries the page. */}
+  {pattern.chartImage && (
+    <img class="chart" src={pattern.chartImage} width={pattern.chartW!} height={pattern.chartH!}
+      loading="lazy" decoding="async"
+      alt={gridAlt(pattern.name, width, height, lang)} />
+  )}
+
   <h3>{ui.yarnTitle}</h3>
   <table class="yarns">
     <thead>
@@ -104,6 +115,11 @@ const ui = {
   .written h3 { font-size: 1.02rem; margin: 1.6rem 0 0.6rem; }
   .written p { color: var(--ink-soft); }
   .summary { margin-bottom: 0.2rem; }
+
+  /* Capped well under the card so it reads as a figure inside the section
+     rather than a second hero. Tall charts are the common case, so the height
+     cap is what actually binds and the width follows it. */
+  .chart { display: block; width: auto; height: auto; max-width: min(100%, 420px); max-height: 560px; margin: 1.4rem auto 0; border-radius: var(--r-md); border: 1px solid var(--line); }
   .how + .how { margin-top: 0.6rem; }
   .note { font-size: 0.88rem; margin-top: 0.6rem; }
 

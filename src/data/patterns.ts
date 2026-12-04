@@ -31,18 +31,19 @@ function hasAsset(file: string): boolean {
   }
 }
 
-function previewSize(slug: string): { w: number; h: number } {
-  const path = new URL(`../../public/patterns/assets/${slug}-tapestry-crochet-pattern.png`, import.meta.url);
+function pngSize(file: string, required: boolean): { w: number; h: number } | null {
+  const path = new URL(`../../public/patterns/assets/${file}`, import.meta.url);
   let head: Buffer;
   try {
     head = readFileSync(path).subarray(0, 24);
   } catch {
-    throw new Error(`Missing preview image for "${slug}": expected public/patterns/assets/${slug}-tapestry-crochet-pattern.png`);
+    if (!required) return null;
+    throw new Error(`Missing image: expected public/patterns/assets/${file}`);
   }
   // PNG: 8-byte signature, then the IHDR chunk, whose width and height are the
   // two big-endian uint32s at offsets 16 and 20.
   if (head.toString('binary', 1, 4) !== 'PNG' || head.toString('ascii', 12, 16) !== 'IHDR') {
-    throw new Error(`Preview image for "${slug}" is not a PNG with a leading IHDR chunk`);
+    throw new Error(`${file} is not a PNG with a leading IHDR chunk`);
   }
   return { w: head.readUInt32BE(16), h: head.readUInt32BE(20) };
 }
@@ -124,6 +125,17 @@ export interface Pattern {
    *  safe to write on, in which case the share rail sends text and a link
    *  instead — which is also what it does on a browser with no file support. */
   shareImage: string | null;
+  /** The gridded chart, rendered from the published .rcpattern by
+   *  scripts/render-chart-images.py. Separate from `preview`, which is the same
+   *  art with no rules: image search is asked for a grid ("crochet tapestry
+   *  grid", "diagramas patrones tapestry crochet gratis") and flat art does not
+   *  answer that. Null until the script has run for the slug. */
+  chartImage: string | null;
+  /** Intrinsic size of `chartImage`, so the box is reserved before it decodes.
+   *  The charts run from 700x1219 to 1115x1252, so one hardcoded shape would be
+   *  wrong for nearly all of them. */
+  chartW: number | null;
+  chartH: number | null;
   pdf: { en: string; es: string };
   rcpattern: string;
   /** Absolute URL on the andreiito.github.io host, which GitHub redirects to
@@ -219,7 +231,8 @@ function expand(src: PatternSource): Pattern {
       appPitch: shared.appPitch,
     };
   }
-  const preview = previewSize(slug);
+  const preview = pngSize(`${slug}-tapestry-crochet-pattern.png`, true)!;
+  const chart = pngSize(`${slug}-chart.png`, false);
   return {
     ...src,
     preview: `/patterns/assets/${slug}-tapestry-crochet-pattern.png`,
@@ -230,6 +243,9 @@ function expand(src: PatternSource): Pattern {
       : `/patterns/assets/${slug}-pin-photo.png`,
     pinImage: `/patterns/assets/${slug}-pin-photo.png`,
     shareImage: hasAsset(`${slug}-share.png`) ? `/patterns/assets/${slug}-share.png` : null,
+    chartImage: chart ? `/patterns/assets/${slug}-chart.png` : null,
+    chartW: chart?.w ?? null,
+    chartH: chart?.h ?? null,
     pdf: { en: `/patterns/assets/${slug}-en.pdf`, es: `/patterns/assets/${slug}-es.pdf` },
     rcpattern: `/patterns/assets/${slug}.rcpattern`,
     deepLinkTarget: `${IMPORT_HOST}/patterns/assets/${slug}.rcpattern`,
@@ -298,6 +314,15 @@ export function chartAlt(name: string, lang: Lang): string {
   return lang === 'es'
     ? `Gráfico de tapestry crochet gratis: ${name}`
     : `Free tapestry crochet pattern chart: ${name}`;
+}
+
+/** Alt for the gridded chart. Distinct from chartAlt(): two images on one
+ *  page must not describe themselves the same way, and the stitch count is the
+ *  part a reader who cannot see the grid actually needs. */
+export function gridAlt(name: string, width: number, height: number, lang: Lang): string {
+  return lang === 'es'
+    ? `Gráfico de tapestry crochet de ${name}: ${width} puntos por ${height} filas`
+    : `${name} tapestry crochet chart: ${width} stitches by ${height} rows`;
 }
 
 export function downloadName(pattern: Pattern, kind: 'pdf-en' | 'pdf-es' | 'rcpattern'): string {
