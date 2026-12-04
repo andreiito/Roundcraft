@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import GuidePage from '../../../components/GuidePage.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides', (g) => g.data.lang === 'es' && !g.data.draft);
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+const d = guide.data;
+---
+<Base title={d.title} description={d.description} lang="es" alternates={d.alternates}>
+  <GuidePage
+    lang="es" title={d.title} description={d.description} author={d.author}
+    datePublished={d.datePublished} dateModified={d.dateModified}
+    pricesObservedOn={d.pricesObservedOn} campaign={d.campaign}
+  >
+    <Content />
+  </GuidePage>
+</Base>

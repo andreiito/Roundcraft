@@ -203,6 +203,16 @@ p { text-wrap: pretty; }
 .prose th, .prose td { text-align: left; padding: 0.6em 0.8em; border-bottom: 1px solid var(--line); vertical-align: top; }
 .prose th { color: var(--ink); font-weight: 650; }
 .prose hr { border: none; border-top: 1px solid var(--line); margin: 2em 0; }
+/* Guides use a pull-quote for the one sentence the reader is meant to take
+   away and reuse, such as the reply to send a client who says "qué caro". */
+.prose blockquote {
+  margin: 1.6em 0;
+  padding: 0.2em 0 0.2em 1.1em;
+  border-left: 3px solid var(--clay);
+  color: var(--ink);
+  font-size: 1.04em;
+}
+.prose blockquote p:last-child { margin-bottom: 0; }
 .prose code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 5px; }
 
 /* --- Scroll reveal (progressive enhancement) ----------------------------- */

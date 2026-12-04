@@ -14,19 +14,20 @@ interface Props {
   lang: Lang;
   ogImage?: string;
   noindex?: boolean;
+  alternates?: Lang[];
 }
-const { title, description, lang, ogImage, noindex } = Astro.props;
+const { title, description, lang, ogImage, noindex, alternates } = Astro.props;
 const pathname = Astro.url.pathname;
 const t = useTranslations(lang);
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
-    <Head title={title} description={description} lang={lang} pathname={pathname} ogImage={ogImage} noindex={noindex} />
+    <Head title={title} description={description} lang={lang} pathname={pathname} ogImage={ogImage} noindex={noindex} alternates={alternates} />
   </head>
   <body>
     <a href="#main" class="skip-link">{t('nav.skip')}</a>
-    <Header lang={lang} pathname={pathname} />
+    <Header lang={lang} pathname={pathname} alternates={alternates} />
     <main id="main">
       <slot />
     </main>

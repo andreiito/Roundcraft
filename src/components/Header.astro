@@ -7,12 +7,17 @@ import { playUrl } from '../data/site';
 interface Props {
   lang: Lang;
   pathname: string;
+  /** Languages this page exists in. A guide published only in Spanish has no
+   *  English twin, so the switcher must not point at its path in English: that
+   *  URL 404s. It falls back to the other language's home. */
+  alternates?: Lang[];
 }
-const { lang, pathname } = Astro.props;
+const { lang, pathname, alternates = ['en', 'es'] } = Astro.props;
 const t = useTranslations(lang);
 const home = localizedPath('/', lang);
 const other: Lang = lang === 'en' ? 'es' : 'en';
-const otherHref = alternatePath(pathname, other);
+const hasTwin = alternates.includes(other);
+const otherHref = hasTwin ? alternatePath(pathname, other) : localizedPath('/', other);
 
 const nav = [
   { href: `${home}#features`, label: t('nav.features') },

@@ -8,6 +8,10 @@ interface Props {
   pathname: string;
   ogImage?: string;
   noindex?: boolean;
+  /** Languages this page actually exists in. A Spanish-only guide must not
+   *  announce an English alternate: the href would 404 and x-default would
+   *  point at it, on exactly the page whose only job is to rank. */
+  alternates?: Lang[];
 }
 const {
   title,
@@ -16,6 +20,7 @@ const {
   pathname,
   ogImage = '/og-image.png',
   noindex = false,
+  alternates = ['en', 'es'],
 } = Astro.props;
 
 const site = 'https://getroundcraft.com';
@@ -49,9 +54,15 @@ import hankenLatin from '@fontsource-variable/hanken-grotesk/files/hanken-grotes
 <link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-<link rel="alternate" hreflang="en" href={enHref} />
-<link rel="alternate" hreflang="es" href={esHref} />
-<link rel="alternate" hreflang="x-default" href={enHref} />
+{/* Omitted entirely for a single-language page: a lone self-referencing
+    annotation says nothing and an absent one is not an error. */}
+{alternates.length > 1 && (
+  <>
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="es" href={esHref} />
+    <link rel="alternate" hreflang="x-default" href={enHref} />
+  </>
+)}
 
 <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin="anonymous" />
 <link rel="preload" href={hankenLatin} as="font" type="font/woff2" crossorigin="anonymous" />

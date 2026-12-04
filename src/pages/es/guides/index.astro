@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+
+const guides = (await getCollection('guides', (g) => g.data.lang === 'es' && !g.data.draft))
+  .sort((a, b) => b.data.datePublished.getTime() - a.data.datePublished.getTime());
+
+const title = 'Guías para vender tu tejido a crochet';
+const description =
+  'Cuánto cobrar por tus tejidos, cuánto tarda cada pieza y cuánto hilo lleva. Guías con precios observados y las cuentas completas, no fórmulas sueltas.';
+---
+<Base title={`${title} — RoundCraft`} description={description} lang="es" alternates={['es']}>
+  <section class="section">
+    <div class="wrap wrap-narrow">
+      <header class="guides-head" data-reveal>
+        <span class="eyebrow">Guías</span>
+        <h1>{title}</h1>
+        <p class="lede">{description}</p>
+      </header>
+
+      <ul class="guide-list">
+        {guides.map((g) => (
+          <li data-reveal>
+            <a href={`/es/guides/${g.id}`}>
+              <h2>{g.data.title}</h2>
+              <p>{g.data.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <style>
+    .guides-head { margin-bottom: 2.4rem; padding-bottom: 1.8rem; border-bottom: 1px solid var(--line); }
+    .guides-head .eyebrow { margin-bottom: 0.9rem; }
+    .guides-head h1 { font-size: var(--fs-xl); margin-bottom: 0.6rem; }
+    .lede { color: var(--ink-soft); font-size: var(--fs-md); line-height: 1.6; max-width: 60ch; }
+    .guide-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+    .guide-list a {
+      display: block; padding: 1.2rem 1.3rem;
+      border: 1px solid var(--line); border-radius: var(--r-md);
+      background: var(--surface); text-decoration: none;
+      transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+    }
+    .guide-list a:hover { border-color: var(--clay); transform: translateY(-2px); }
+    .guide-list h2 { font-size: var(--fs-md); color: var(--ink); margin-bottom: 0.35rem; }
+    .guide-list p { color: var(--ink-soft); font-size: var(--fs-sm); line-height: 1.55; margin: 0; }
+  </style>
+</Base>

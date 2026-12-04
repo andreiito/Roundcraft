@@ -1,0 +1,66 @@
+---
+import { canonicalizePath, localizedPath, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  author: string;
+  datePublished: Date;
+  dateModified: Date;
+}
+const { lang, title, description, author, datePublished, dateModified } = Astro.props;
+
+// Same constant as Head.astro and PatternSchema.astro, hardcoded for the same
+// reason: the canonical, the og:url and the schema must not be able to disagree
+// about what this site is called.
+const site = 'https://getroundcraft.com';
+const abs = (p: string) => new URL(p, site).href;
+
+const canonical = abs(canonicalizePath(Astro.url.pathname));
+const index = abs(`${localizedPath('/guides', lang)}/`);
+
+const t = {
+  en: { home: 'Home', guides: 'Guides' },
+  es: { home: 'Inicio', guides: 'Guías' },
+}[lang];
+
+// Article, not HowTo. HowTo requires the steps to be on the page and Google
+// deprecated its rich result for most surfaces anyway; a pricing guide is an
+// article about a method, not a set of steps.
+//
+// The publisher is the brand, and the author is whoever the frontmatter names.
+// Nothing here implies lived experience of selling crochet: the guides source
+// their numbers instead of claiming them.
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline: title,
+      description,
+      inLanguage: lang === 'es' ? 'es' : 'en',
+      datePublished: datePublished.toISOString().slice(0, 10),
+      dateModified: dateModified.toISOString().slice(0, 10),
+      author: { '@type': 'Organization', name: author, url: site },
+      publisher: {
+        '@type': 'Organization',
+        name: 'NaredCraft',
+        url: site,
+        logo: { '@type': 'ImageObject', url: abs('/img/logo-mark.png') },
+      },
+      mainEntityOfPage: { '@id': canonical },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.home, item: abs(localizedPath('/', lang)) },
+        { '@type': 'ListItem', position: 2, name: t.guides, item: index },
+        { '@type': 'ListItem', position: 3, name: title },
+      ],
+    },
+  ],
+};
+---
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
