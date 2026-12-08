@@ -199,6 +199,18 @@ p { text-wrap: pretty; }
 .prose li { margin-bottom: 0.4em; }
 .prose a { color: var(--clay-deep); text-decoration: underline; text-underline-offset: 2px; }
 .prose strong { color: var(--ink); font-weight: 650; }
+/* One highlight per guide, on the figure that answers its title, so a
+   reader who scans for the number finds it before reading a word. A
+   second one anywhere on the page cancels the first. */
+.prose mark {
+  background: var(--clay-wash);
+  color: var(--ink);
+  padding: 0.08em 0.3em;
+  margin: 0 -0.08em;
+  border-radius: 5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 .prose table { width: 100%; border-collapse: collapse; margin: 1.2em 0; font-size: var(--fs-sm); }
 .prose th, .prose td { text-align: left; padding: 0.6em 0.8em; border-bottom: 1px solid var(--line); vertical-align: top; }
 .prose th { color: var(--ink); font-weight: 650; }

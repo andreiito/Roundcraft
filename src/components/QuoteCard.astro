@@ -1,14 +1,19 @@
 ---
 // A UI illustration of the quote calculator's output. Not a screenshot: it is a
 // faithful diagram of the numbers the app combines (tracked hours + materials +
-// margin => a suggested price), used where no real screenshot exists.
+// profit => a suggested price), used where no real screenshot exists.
+//
+// Labels mirror the app's own fields verbatim: the app says Ganancia / Profit,
+// not margin, because the arithmetic adds a percentage on top of cost rather
+// than taking a share of the price. Calling it margin here contradicted the
+// pricing guide this card closes.
 import Icon from './Icon.astro';
 import { type Lang } from '../i18n/utils';
 interface Props { lang: Lang; class?: string; }
 const { lang, class: className = '' } = Astro.props;
 const c = {
-  en: { project: 'Heart in tapestry', hours: 'Tracked time', mats: 'Materials', margin: 'Profit margin', total: 'Suggested price', share: 'Ready to share' },
-  es: { project: 'Corazón en tapestry', hours: 'Tiempo registrado', mats: 'Materiales', margin: 'Margen de ganancia', total: 'Precio sugerido', share: 'Listo para compartir' },
+  en: { project: 'Heart in tapestry', hours: 'Tracked time', mats: 'Materials', margin: 'Profit', total: 'Suggested price', share: 'Ready to share' },
+  es: { project: 'Corazón en tapestry', hours: 'Tiempo registrado', mats: 'Materiales', margin: 'Ganancia', total: 'Precio sugerido', share: 'Listo para compartir' },
 }[lang];
 ---
 <figure class={`quote-card ${className}`} aria-label={c.total}>

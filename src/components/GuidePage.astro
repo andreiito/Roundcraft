@@ -1,6 +1,6 @@
 ---
 import GuideSchema from './GuideSchema.astro';
-import { playUrl } from '../data/site';
+import GuideSteps from './GuideSteps.astro';
 import { type Lang } from '../i18n/utils';
 
 interface Props {
@@ -23,23 +23,17 @@ const t = {
   en: {
     eyebrow: 'Guide',
     updated: 'Updated',
-    // Said in the first screen on purpose. A reader who finds out later that
-    // the article sells something feels handled; one who is told up front can
-    // weigh it while she reads.
-    disclosure: `Published by ${author}, who makes the RoundCraft app. Every figure below cites where it came from.`,
+    // The byline is the disclosure. "founder of RoundCraft" states the
+    // relationship outright, so a second notice saying the same thing was
+    // weight on the first screen for nothing.
+    by: 'Published by',
     prices: 'Prices observed in',
-    ctaLead: 'Your phone already has a stopwatch. Start it on the next piece and write down the real number, because the hours are the one input nobody can guess for you.',
-    ctaApp: 'RoundCraft does the same thing and remembers it between sessions, with the materials and the margin attached to the project.',
-    ctaLink: 'Get RoundCraft, free on Google Play',
   },
   es: {
     eyebrow: 'Guía',
     updated: 'Actualizado en',
-    disclosure: `Publicado por ${author}, que hace la app RoundCraft. Cada cifra de abajo dice de dónde sale.`,
+    by: 'Publicado por',
     prices: 'Precios observados en',
-    ctaLead: 'Tu celular ya trae cronómetro. Échalo a andar en la próxima pieza y anota el número real, porque las horas son el único dato que nadie puede adivinar por ti.',
-    ctaApp: 'RoundCraft hace lo mismo y lo recuerda entre sesiones, con los materiales y el margen pegados al proyecto.',
-    ctaLink: 'Descárgala gratis en Google Play',
   },
 }[lang];
 ---
@@ -53,26 +47,20 @@ const t = {
     <header class="guide-head" data-reveal>
       <span class="eyebrow">{t.eyebrow}</span>
       <h1>{title}</h1>
-      <p class="muted byline">
-        {author} · {t.updated} {fmt(dateModified)}
+      <p class="byline">{t.by} <strong>{author}</strong></p>
+      <p class="muted dates">
+        {t.updated} {fmt(dateModified)}
         {pricesObservedOn && <> · {t.prices} {fmt(pricesObservedOn)}</>}
       </p>
-      <p class="disclosure">{t.disclosure}</p>
     </header>
 
     <div class="prose" data-reveal><slot /></div>
 
-    {/* One CTA, at the end, in body styling. It concedes the free path first:
-        a guide that admits she can do this without us is the only version
-        worth her trust. No popup, no sticky bar, no email gate. */}
-    <div class="prose guide-cta" data-reveal>
-      <p>{t.ctaLead}</p>
-      <p>
-        {t.ctaApp}{' '}
-        <a href={playUrl(`guide-${campaign}`)} target="_blank" rel="noopener"
-          data-track="play_store" data-track-guide={campaign}>{t.ctaLink}</a>.
-      </p>
-    </div>
+    {/* One close, at the end: the method shown done, then the ask. It still
+        concedes the free path before asking — a guide that admits she can do
+        this without us is the only version worth her trust. No popup, no
+        sticky bar, no email gate. */}
+    <GuideSteps lang={lang} campaign={campaign} />
   </div>
 </section>
 
@@ -80,14 +68,7 @@ const t = {
   .guide-head { margin-bottom: 2.2rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
   .guide-head .eyebrow { margin-bottom: 0.9rem; }
   .guide-head h1 { font-size: var(--fs-xl); margin-bottom: 0.6rem; }
-  .byline { font-size: 0.9rem; margin-bottom: 0.9rem; }
-  .disclosure {
-    font-size: 0.88rem;
-    color: var(--ink-soft);
-    background: var(--clay-wash);
-    border-radius: var(--r-sm);
-    padding: 0.7rem 0.9rem;
-    margin: 0;
-  }
-  .guide-cta { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+  .byline { font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 0.25rem; }
+  .byline strong { color: var(--ink); font-weight: 650; }
+  .dates { font-size: 0.85rem; margin: 0; }
 </style>

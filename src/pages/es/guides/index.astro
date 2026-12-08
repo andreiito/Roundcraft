@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 
-const guides = (await getCollection('guides', (g) => g.data.lang === 'es' && !g.data.draft))
+const guides = (await getCollection('guides',
+  (g) => g.data.lang === 'es' && (!g.data.draft || import.meta.env.DEV)))
   .sort((a, b) => b.data.datePublished.getTime() - a.data.datePublished.getTime());
 
 // Nothing published yet means nothing worth indexing. The page still builds so
@@ -27,7 +28,7 @@ const description =
         {guides.map((g) => (
           <li data-reveal>
             <a href={`/es/guides/${g.id}`}>
-              <h2>{g.data.title}</h2>
+              <h2>{g.data.draft && <span class="draft-tag">borrador</span>}{g.data.title}</h2>
               <p>{g.data.description}</p>
             </a>
           </li>
@@ -50,6 +51,12 @@ const description =
     }
     .guide-list a:hover { border-color: var(--clay); transform: translateY(-2px); }
     .guide-list h2 { font-size: var(--fs-md); color: var(--ink); margin-bottom: 0.35rem; }
+    .draft-tag {
+      display: inline-block; margin-right: 0.5em; padding: 0.1em 0.5em;
+      border-radius: var(--r-pill); background: var(--clay); color: #fff;
+      font-family: var(--font-sans); font-size: 0.7rem; font-weight: 650;
+      letter-spacing: 0.04em; text-transform: uppercase; vertical-align: middle;
+    }
     .guide-list p { color: var(--ink-soft); font-size: var(--fs-sm); line-height: 1.55; margin: 0; }
   </style>
 </Base>

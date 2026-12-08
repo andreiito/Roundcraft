@@ -1,0 +1,367 @@
+---
+// The close of every calculation guide: what RoundCraft is, the two ways it
+// gets her to a price, and one ask.
+//
+// Every claim below is checked against the app, not against the marketing site:
+//   - quick quote, no project needed    app/tools/quick-quote.tsx, listed on the
+//                                       Tools tab; its own subtitle in es.json is
+//                                       "Estima sin crear proyecto". Free: only
+//                                       putting your LOGO on the card is premium,
+//                                       so nothing here may mention the logo.
+//   - the saved project holds the real  the project's own timer total and its
+//     hours and the real materials      materials rows, read back by QuotePanel
+//   - pattern PDF on the project        projects.pdfUri, rendered in
+//                                       app/project/[id]/index.tsx above the tabs
+//   - timer visible the whole time      <TimerPill> lives in the screen's
+//                                       headerRight, so it survives every section
+//   - materials entered once, reused    saved_materials table + the picker in
+//                                       src/features/quote/QuotePanel.tsx
+//   - quote shared from the app         app/project/[id]/share.tsx
+// None of it is paywalled. The free tier caps QUANTITY (3 projects, 5 materials,
+// 2 counters per project), so nothing here may say "unlimited".
+//
+// Six things are deliberate:
+//
+// 1. It says what the app IS before it says what it does. Without the intro the
+//    steps describe an unnamed thing, and only a reader who already knows
+//    RoundCraft can follow them.
+// 2. The split is ESTIMATE vs MEASURE, not two feature lists. Quick quote is for
+//    a piece she has NOT made: she types the hours she guesses. The project is
+//    what turns that guess into a lookup. An earlier version had it backwards,
+//    selling the quick quote as the shortcut for a piece already made, which is
+//    the one case where the app can give her the exact figure instead.
+// 3. Order: price today, then the piece she is about to start, then the payoff
+//    line that joins them (today a guess, next time her own real numbers). That
+//    bridge is also the setup for the refutation below, which turns on exactly
+//    this: the value is the measured series, not any one piece.
+// 4. The concession REFUTES. O'Keefe's meta-analysis on one- vs two-sided
+//    messages finds refutational two-sided > one-sided > NON-refutational
+//    two-sided. Raising "you could do this on paper" and answering it weakly is
+//    the worst of the three, worse than never raising it. So the answer is a
+//    real one: one measured piece is worthless, twenty is a business, and the
+//    notebook is what never survives twenty.
+// 5. `title` calls back to the guide's opening scene. The paragraph under it does
+//    NOT repeat that scene: the heading names the moment, the paragraph names
+//    what is different about it. An earlier version restated the heading word for
+//    word to "close the loop" and simply read as the same sentence twice.
+// 6. At most one emphasised phrase per paragraph, on the sentence she would
+//    quote to a friend. Bolding a second clause in the same paragraph makes the
+//    first one stop working.
+//
+// The screenshot is the real localised one the homepage already maintains, not
+// an illustration. Earlier revisions of this file argued for drawing it instead;
+// that was wrong, because public/img/screens/es/ is kept current anyway, and a
+// real screen is more credible than a diagram at the moment of the ask.
+//
+// Button copy is an infinitive, not an imperative: it has to read the same in
+// Mexico and in voseo countries. The aria-label carries the destination, since
+// "Medir mi próxima pieza" alone does not say it opens Google Play.
+import Icon from './Icon.astro';
+import DeviceFrame from './DeviceFrame.astro';
+import { type Lang } from '../i18n/utils';
+import { playUrl } from '../data/site';
+
+interface Props { lang: Lang; campaign: string; }
+const { lang, campaign } = Astro.props;
+
+const shot = `/img/screens/${lang === 'es' ? 'es/' : ''}quote.webp`;
+
+// The copy below is ours, authored in this file. `**x**` becomes <strong> and
+// nothing else is interpreted, so set:html never carries outside input.
+const em = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+const c = {
+  en: {
+    title: 'The next time that message arrives',
+    answer: 'The answer will already be there, and **you will not have to improvise it.** You open the project, you see the hours you actually put in, and you send back the price along with where it comes from.',
+    lead: '**That is what RoundCraft is for.** A knitting and crochet project app where the piece, the time and the price live in one place. You open the project and it is all there: the pattern you are following, the stopwatch in the corner, your row counters and the quote. You never leave for another app, and nothing has to be remembered.',
+    ways: 'There are two ways to get to a price, depending on where you are with that piece.',
+    fast: {
+      tag: 'If you have to give a price today',
+      h: 'Quick quote, for an estimate',
+      p: 'For a piece you have not made yet. Open Quick quote, put in the hours you reckon it will take, your materials and your profit, and the price comes out on a card you can send to her right there, **with no project to create, in two minutes.**',
+      upgrade: '**And if you have already made that piece with the app, you are not estimating: you are looking it up.** You open its project and there it is, exactly how long you took and exactly what you used.',
+    },
+    full: {
+      tag: 'If you are about to start the piece',
+      h: 'The project measures it while you work',
+      steps: [
+        { icon: 'projects', h: 'You create the project and attach the pattern',
+          p: 'The PDF stays with the project and you read it right there, without leaving the app.' },
+        { icon: 'timer', h: 'You leave the stopwatch running',
+          p: 'It sits in the top corner and keeps going while you count rows, with the screen off and from one day to the next.' },
+        { icon: 'palette', h: 'You pick the materials you used',
+          p: 'The yarn you always use stays saved with its price. On the next project you choose it from the list instead of typing it again.' },
+      ],
+      done: 'By the time you fasten off the last round, **the sum is already done.** Hours, materials and profit come out as one note with the price, ready to send to her without leaving the app.',
+    },
+    bridge: 'And that project stays saved. The next time somebody asks you for that same piece, **you do not start from a guess: you start from what it actually cost you.**',
+    shotAlt: 'The RoundCraft quote screen: tracked hours, materials and profit adding up to a suggested price',
+    concede: [
+      '**And yes, you can do all of this on paper.** The arithmetic is grade-school and the stopwatch is already in your pocket. Nobody needs an app to multiply.',
+      'But look at what you just read: **the price does not come from the formula, it comes from the hours.** And one measured piece tells you very little, because that one could be the odd one out, the one you unpicked twice. Only once ten or twenty of them are measured do you really know how long an amigurumi takes you, and from then on you stop calculating every time. You already know.',
+      'That is months of notes that have to survive together, piece after piece. It is exactly what a notebook never manages.',
+    ],
+    tagline: 'Craft it. Time it. Charge what it is worth.',
+    cta: 'Time my next piece with RoundCraft',
+    ctaAria: 'Get RoundCraft free on Google Play',
+    note: 'Free on Google Play · No account · Works offline',
+  },
+  es: {
+    title: 'La próxima vez que te escriban un martes en la noche',
+    answer: 'La respuesta ya va a estar, y **no la vas a tener que improvisar.** Abres el proyecto, ves las horas que de verdad le metiste y le mandas el precio con todo y de dónde sale.',
+    lead: '**Para eso es RoundCraft.** Una app de proyectos de tejido donde la pieza, el tiempo y el precio viven en un solo lugar. Abres el proyecto y ahí está todo: el patrón que estás siguiendo, el cronómetro en la esquina, tus contadores de vueltas y la cotización. No sales a otra app para nada, y no tienes que acordarte de nada.',
+    ways: 'Hay dos formas de llegar a un precio, según dónde estés con esa pieza.',
+    fast: {
+      tag: 'Si tienes que dar un precio hoy',
+      h: 'Cotización rápida, para dar un estimado',
+      p: 'Para una pieza que todavía no tejes. Abres Cotización rápida, pones las horas que calculas, tu material y tu ganancia, y el precio sale en una tarjeta que le mandas ahí mismo, **sin crear ningún proyecto y en dos minutos.**',
+      upgrade: '**Y si esa pieza ya la tejiste con la app, no estimas: consultas.** Abres su proyecto y ahí está exactamente cuánto tardaste y exactamente qué le pusiste.',
+    },
+    full: {
+      tag: 'Si vas a empezar la pieza',
+      h: 'El proyecto la mide mientras la tejes',
+      steps: [
+        { icon: 'projects', h: 'Creas el proyecto y le cargas el patrón',
+          p: 'El PDF se queda pegado al proyecto y lo lees ahí mismo, sin salir de la app.' },
+        { icon: 'timer', h: 'Dejas el cronómetro corriendo',
+          p: 'Vive en la esquina de arriba y sigue mientras cuentas vueltas, con la pantalla apagada y de un día para otro.' },
+        { icon: 'palette', h: 'Seleccionas los materiales que usaste',
+          p: 'El estambre que usas siempre se queda guardado con su precio. En el siguiente proyecto nada más lo eliges de la lista, en lugar de volver a escribirlo.' },
+      ],
+      done: 'Cuando rematas la última vuelta, **la cuenta ya está hecha.** Horas, materiales y ganancia salen en una nota con el precio, lista para compartírsela sin salir de la app.',
+    },
+    bridge: 'Y ese proyecto se queda guardado. La próxima vez que te pidan esa misma pieza, **ya no empiezas por un cálculo: empiezas por lo que de verdad te costó.**',
+    shotAlt: 'La pantalla de cotización de RoundCraft: horas registradas, materiales y ganancia sumando un precio sugerido',
+    concede: [
+      '**Y sí, todo esto se puede hacer en papel.** La cuenta es de primaria y el cronómetro ya lo traes en el bolsillo. Nadie necesita una app para multiplicar.',
+      'Pero fíjate en lo que acabas de leer: **el precio no sale de la fórmula, sale de las horas.** Y una sola pieza medida te dice muy poco, porque esa pudo ser la rara, la que destejiste dos veces. Hasta que llevas diez o veinte medidas sabes de verdad cuánto tardas en un amigurumi, y a partir de ahí dejas de calcular cada vez. Ya lo sabes.',
+      'Eso son meses de anotaciones que tienen que sobrevivir juntas, pieza tras pieza. Es justo lo que una libreta nunca logra.',
+    ],
+    tagline: 'Teje. Mide. Cobra lo que vale.',
+    cta: 'Medir mi próxima pieza con RoundCraft',
+    ctaAria: 'Descargar RoundCraft gratis en Google Play',
+    note: 'Gratis en Google Play · Sin cuenta · Funciona sin internet',
+  },
+}[lang];
+---
+
+<div class="gs" data-reveal>
+  <h2 class="gs-title">{c.title}</h2>
+
+  <p class="gs-answer" set:html={em(c.answer)} />
+  <p class="gs-lead" set:html={em(c.lead)} />
+  <p class="gs-ways">{c.ways}</p>
+
+  <section class="gs-path">
+    <p class="gs-tag">{c.fast.tag}</p>
+    <div class="gs-fast">
+      <span class="gs-mark" aria-hidden="true"><Icon name="spark" size={19} /></span>
+      <div>
+        <h3>{c.fast.h}</h3>
+        <p set:html={em(c.fast.p)} />
+        <p class="gs-upgrade" set:html={em(c.fast.upgrade)} />
+      </div>
+    </div>
+  </section>
+
+  <section class="gs-path">
+    <p class="gs-tag">{c.full.tag}</p>
+    <h3 class="gs-ph">{c.full.h}</h3>
+
+    <div class="gs-grid">
+      <ol class="gs-steps">
+        {c.full.steps.map((s, i) => (
+          <li>
+            <span class="gs-mark" aria-hidden="true">
+              <Icon name={s.icon as any} size={19} />
+              <b>{i + 1}</b>
+            </span>
+            <div>
+              <h4>{s.h}</h4>
+              <p>{s.p}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="gs-art"><DeviceFrame src={shot} alt={c.shotAlt} /></div>
+    </div>
+
+    <p class="gs-done" set:html={em(c.full.done)} />
+  </section>
+
+  <p class="gs-bridge" set:html={em(c.bridge)} />
+
+  <div class="gs-concede">
+    {c.concede.map((p) => <p set:html={em(p)} />)}
+  </div>
+
+  <div class="gs-sign">
+    <img class="gs-logo" src="/img/logo-mark.png" width="52" height="52" alt="" loading="lazy" decoding="async" />
+    <p class="gs-tagline">{c.tagline}</p>
+    <p class="gs-act">
+      <a class="btn btn-primary btn-lg" href={playUrl(`guide-${campaign}`)}
+        target="_blank" rel="noopener" aria-label={c.ctaAria}
+        data-track="play_store" data-track-guide={campaign}><Icon name="download" size={21} />{c.cta}</a>
+    </p>
+    <p class="gs-note">{c.note}</p>
+  </div>
+</div>
+
+<style>
+  .gs { margin-top: 2.6rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .gs-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  /* Every emphasised phrase in this block comes from em(); one per paragraph. */
+  .gs strong { color: var(--ink); font-weight: 650; }
+
+  /* Closes the loop the title opens. The title names the moment; this names what
+     is different about it now, WITHOUT repeating the heading's own words. */
+  .gs-answer {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    line-height: 1.55;
+    color: var(--ink);
+    margin: 0 0 1.1rem;
+    text-wrap: pretty;
+  }
+  .gs-lead { font-size: 1rem; color: var(--ink-soft); line-height: 1.75; margin: 0 0 0.9rem; }
+  .gs-ways { font-size: 1rem; color: var(--ink-soft); line-height: 1.75; margin: 0 0 1.9rem; }
+
+  .gs-path { margin-bottom: 2.3rem; }
+  .gs-tag {
+    font-size: 0.74rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--clay-deep);
+    margin: 0 0 0.5rem;
+  }
+  .gs-ph {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin: 0 0 1.2rem;
+  }
+
+  .gs-fast { display: flex; gap: 0.95rem; align-items: flex-start; }
+  .gs-fast h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin: 0.3rem 0 0.25rem;
+  }
+  .gs-fast p { font-size: 0.95rem; color: var(--ink-soft); margin: 0; line-height: 1.6; }
+  /* The better version of the same path: same situation, exact numbers instead
+     of estimated ones. Set apart so it does not read as more of the paragraph
+     above, which is about guessing. */
+  .gs-upgrade {
+    margin-top: 0.8rem !important;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--clay);
+  }
+
+  /* The phone rides alongside the steps on a wide screen and drops under them
+     on a narrow one, where it reads as the result of the third step. */
+  .gs-grid { display: grid; gap: 2rem; align-items: start; }
+  @media (min-width: 760px) {
+    .gs-grid { grid-template-columns: 1fr 232px; gap: 2.6rem; }
+  }
+  .gs-art { display: flex; justify-content: center; }
+  .gs-art :global(.device) { max-width: 232px; width: 100%; }
+
+  .gs-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.35rem; }
+  .gs-steps li { display: flex; gap: 0.95rem; align-items: flex-start; }
+
+  .gs-mark {
+    flex: none;
+    position: relative;
+    width: 42px; height: 42px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--clay-wash);
+    color: var(--clay);
+  }
+  /* The ordinal rides the icon instead of replacing it: the icon says which
+     tool, the number says when. The quick-quote mark carries no number, because
+     it is not a step in a sequence: it is the whole of the other path. */
+  .gs-mark b {
+    position: absolute; right: -3px; bottom: -3px;
+    width: 18px; height: 18px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--clay-deep); color: #fff;
+    font-size: 0.68rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    border: 2px solid var(--bg);
+  }
+
+  .gs-steps h4 {
+    font-family: var(--font-display);
+    font-size: 1.04rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0.3rem 0 0.25rem;
+  }
+  .gs-steps p { font-size: 0.95rem; color: var(--ink-soft); margin: 0; line-height: 1.6; }
+
+  .gs-done { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.7; margin: 1.5rem 0 0; }
+
+  /* The one line that makes the two paths one product instead of two features. */
+  .gs-bridge {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin: 0 0 0.4rem;
+    text-wrap: pretty;
+  }
+
+  .gs-concede { margin: 2rem 0 0; }
+  .gs-concede p { font-size: 0.95rem; color: var(--ink-soft); margin: 0 0 0.85rem; line-height: 1.7; }
+  .gs-concede p:last-child { margin-bottom: 0; }
+
+  /* The sign-off is the only centred block on the page on purpose: after a
+     column of left-aligned prose it reads as the end rather than as one more
+     paragraph. */
+  .gs-sign {
+    margin-top: 2.2rem;
+    padding: 1.9rem 1.4rem 1.7rem;
+    text-align: center;
+    background: var(--clay-wash);
+    border-radius: var(--r-md);
+  }
+  .gs-logo { width: 52px; height: 52px; display: block; margin: 0 auto 0.8rem; }
+  .gs-tagline {
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    line-height: 1.35;
+    color: var(--ink);
+    margin: 0 0 1.3rem;
+    text-wrap: balance;
+  }
+  /* Bigger than any other button on the site, on purpose: it is the only ask
+     in ~1,200 words. Hue stays --clay-deep rather than a second accent, which
+     would break the site's single-accent system and need its own contrast
+     check. */
+  .gs-act { margin: 0; }
+  .gs-act .btn {
+    font-size: 1.12rem;
+    padding: 1.15em 2.1em;
+    box-shadow: 0 6px 18px -6px rgba(151, 57, 25, 0.55);
+  }
+  .gs-act .btn:hover { box-shadow: 0 10px 24px -8px rgba(151, 57, 25, 0.62); }
+  .gs-note { font-size: 0.84rem; color: var(--ink-faint); margin: 0.85rem 0 0; }
+
+  @media (max-width: 420px) {
+    .gs-sign { padding: 1.6rem 1rem 1.4rem; }
+    .gs-tagline { font-size: 1.18rem; }
+    .gs-act .btn { display: block; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gs-act .btn { transition: none; }
+  }
+</style>
