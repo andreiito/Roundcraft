@@ -8,8 +8,7 @@ datePublished: 2026-12-08
 dateModified: 2026-12-08
 pricesObservedOn: 2026-12-08
 campaign: amigurumi-pricing
-# Unpublished: awaiting review. Flip to false to publish.
-draft: true
+draft: false
 probe:
   query: "how much to charge for an amigurumi"
   gl: us

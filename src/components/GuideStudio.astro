@@ -1,0 +1,88 @@
+---
+// Third and last of the closing blocks: ask, then the free patterns, then the
+// Studio. Same card as GuidePatterns on purpose, so the three read as one
+// standard close rather than three different offers competing at the end.
+//
+// It comes after the patterns because it asks more of the reader: a pattern is
+// a download, the Studio is something she has to sit down and make. Both are
+// free and neither needs an account, which is the only claim this block makes.
+import Icon from './Icon.astro';
+import { localizedPath, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+
+const href = `${localizedPath('/studio', lang)}/`;
+
+const c = {
+  en: {
+    eyebrow: 'Free · No sign-up',
+    title: 'Design your own chart in the browser',
+    body: 'Tapestry Studio draws a chart stitch by stitch, writes out every row and estimates the yarn. It runs in the browser, your designs stay on your device, and you can send one to the app with a QR code.',
+    cta: 'Open the Studio',
+    shotAlt: '',
+  },
+  es: {
+    eyebrow: 'Gratis · Sin registro',
+    title: 'Diseña tu propio gráfico en el navegador',
+    body: 'Tapestry Studio dibuja el gráfico punto por punto, te escribe cada vuelta y calcula el hilo. Corre en el navegador, tus diseños se quedan en tu dispositivo y puedes mandar uno a la app con un código QR.',
+    cta: 'Abrir el Studio',
+    shotAlt: '',
+  },
+}[lang];
+---
+
+<a class="gp gs-studio" href={href} aria-label={c.cta} data-reveal>
+  <div class="gp-copy">
+    <span class="eyebrow">{c.eyebrow}</span>
+    <h2>{c.title}</h2>
+    <p>{c.body}</p>
+    <span class="gp-cta">{c.cta} <Icon name="arrow" size={17} /></span>
+  </div>
+  <div class="gp-art" aria-hidden="true">
+    <img src="/img/studio-editor.webp" width="1440" height="1200" alt="" loading="lazy" decoding="async" />
+  </div>
+</a>
+
+<style>
+  /* Shares GuidePatterns' card so the close stays one shape. Only the art
+     differs: one wide screenshot instead of three fanned charts. */
+  .gp {
+    display: grid;
+    gap: 1.6rem;
+    margin-top: 1.1rem;
+    padding: 1.6rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    text-decoration: none;
+    transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .gp:hover { border-color: var(--clay); transform: translateY(-2px); }
+  @media (min-width: 680px) {
+    .gp { grid-template-columns: 1fr 232px; align-items: center; gap: 2rem; }
+  }
+
+  .gp-copy .eyebrow { display: block; margin-bottom: 0.7rem; }
+  .gp-copy h2 {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    color: var(--ink);
+    margin: 0 0 0.5rem;
+  }
+  .gp-copy p { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.65; margin: 0 0 0.9rem; }
+  .gp-cta { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--clay-deep); font-weight: 650; font-size: 0.95rem; }
+  .gp-cta :global(.icon) { transition: transform var(--dur) var(--ease); }
+  .gp:hover .gp-cta :global(.icon) { transform: translateX(3px); }
+
+  .gp-art { display: flex; justify-content: center; }
+  .gp-art img {
+    width: 100%; max-width: 232px; height: auto;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gp, .gp-cta :global(.icon) { transition: none; }
+  }
+</style>

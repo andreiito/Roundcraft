@@ -2,6 +2,7 @@
 import GuideSchema from './GuideSchema.astro';
 import GuideSteps from './GuideSteps.astro';
 import GuidePatterns from './GuidePatterns.astro';
+import GuideStudio from './GuideStudio.astro';
 import { type Lang } from '../i18n/utils';
 
 interface Props {
@@ -66,6 +67,7 @@ const t = {
     {/* After the ask, never before it: the other free thing on the site, for
         a reader who is not installing today. */}
     <GuidePatterns lang={lang} />
+    <GuideStudio lang={lang} />
   </div>
 </section>
 
