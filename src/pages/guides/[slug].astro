@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GuidePage from '../../components/GuidePage.astro';
+
+export async function getStaticPaths() {
+  // Drafts render in `astro dev` and never in a build. Reviewing one therefore
+  // needs no edit to the file, which is what stops a draft:false slipping into
+  // a commit and publishing something nobody approved.
+  const visible = (g) => !g.data.draft || import.meta.env.DEV;
+  const guides = await getCollection('guides', (g) => g.data.lang === 'en' && visible(g));
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+const d = guide.data;
+---
+<Base title={d.title} description={d.description} lang="en" alternates={d.alternates}>
+  <GuidePage
+    lang="en" title={d.title} description={d.description} author={d.author}
+    datePublished={d.datePublished} dateModified={d.dateModified}
+    pricesObservedOn={d.pricesObservedOn} campaign={d.campaign}
+  >
+    <Content />
+  </GuidePage>
+</Base>

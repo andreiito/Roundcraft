@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const guides = (await getCollection('guides',
+  (g) => g.data.lang === 'en' && (!g.data.draft || import.meta.env.DEV)))
+  .sort((a, b) => b.data.datePublished.getTime() - a.data.datePublished.getTime());
+
+// Nothing published yet means nothing worth indexing. The page still builds so
+// the route exists while guides are in review, but it stays out of search and
+// out of the sitemap until it has something on it.
+const empty = guides.length === 0;
+
+const title = 'Guides for selling what you crochet';
+const description =
+  'What to charge for your work, how long a piece really takes and how much yarn it needs. Guides with observed prices and the whole calculation, not loose formulas.';
+---
+<Base title={`${title} — RoundCraft`} description={description} lang="en" alternates={['en']} noindex={empty}>
+  <section class="section">
+    <div class="wrap wrap-narrow">
+      <header class="guides-head" data-reveal>
+        <span class="eyebrow">Guides</span>
+        <h1>{title}</h1>
+        <p class="lede">{description}</p>
+      </header>
+
+      <ul class="guide-list">
+        {guides.map((g) => (
+          <li data-reveal>
+            <a href={`/guides/${g.id}`}>
+              <h2>{g.data.draft && <span class="draft-tag">draft</span>}{g.data.title}</h2>
+              <p>{g.data.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <style>
+    .guides-head { margin-bottom: 2.4rem; padding-bottom: 1.8rem; border-bottom: 1px solid var(--line); }
+    .guides-head .eyebrow { margin-bottom: 0.9rem; }
+    .guides-head h1 { font-size: var(--fs-xl); margin-bottom: 0.6rem; }
+    .lede { color: var(--ink-soft); font-size: var(--fs-md); line-height: 1.6; max-width: 60ch; }
+    .guide-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+    .guide-list a {
+      display: block; padding: 1.2rem 1.3rem;
+      border: 1px solid var(--line); border-radius: var(--r-md);
+      background: var(--surface); text-decoration: none;
+      transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+    }
+    .guide-list a:hover { border-color: var(--clay); transform: translateY(-2px); }
+    .guide-list h2 { font-size: var(--fs-md); color: var(--ink); margin-bottom: 0.35rem; }
+    .draft-tag {
+      display: inline-block; margin-right: 0.5em; padding: 0.1em 0.5em;
+      border-radius: var(--r-pill); background: var(--clay); color: #fff;
+      font-family: var(--font-sans); font-size: 0.7rem; font-weight: 650;
+      letter-spacing: 0.04em; text-transform: uppercase; vertical-align: middle;
+    }
+    .guide-list p { color: var(--ink-soft); font-size: var(--fs-sm); line-height: 1.55; margin: 0; }
+  </style>
+</Base>
