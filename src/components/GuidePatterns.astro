@@ -1,0 +1,96 @@
+---
+// What comes after the ask. A guide reader who is not going to install today
+// has still spent eight minutes here, and the patterns are the other free thing
+// the site has: no email, no account, a PDF she can print tonight. It sits
+// AFTER the sign-off on purpose, so it never competes with the one ask.
+//
+// The whole block is a single link, which is why the thumbnails carry empty alt
+// text: the link has its own label and three repeated pattern names read as
+// noise to a screen reader.
+import Icon from './Icon.astro';
+import { localizedPath, type Lang } from '../i18n/utils';
+import { patterns } from '../data/patterns';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+
+const href = `${localizedPath('/patterns', lang)}/`;
+const shown = patterns.slice(0, 3);
+
+const c = {
+  en: {
+    eyebrow: 'Free patterns',
+    title: 'Discover the free patterns',
+    body: 'Printable tapestry crochet charts with the written pattern row by row, in English and Spanish. Download one and work it in the counter.',
+    cta: 'Browse free patterns',
+  },
+  es: {
+    eyebrow: 'Patrones gratis',
+    title: 'Descubre los patrones gratuitos',
+    body: 'Gráficos de tapestry crochet para imprimir, con el patrón escrito fila por fila, en español e inglés. Descarga uno y téjelo con el contador.',
+    cta: 'Ver los patrones gratis',
+  },
+}[lang];
+---
+
+<a class="gp" href={href} aria-label={c.cta} data-reveal>
+  <div class="gp-copy">
+    <span class="eyebrow">{c.eyebrow}</span>
+    <h2>{c.title}</h2>
+    <p>{c.body}</p>
+    <span class="gp-cta">{c.cta} <Icon name="arrow" size={17} /></span>
+  </div>
+  <div class="gp-art" aria-hidden="true">
+    {shown.map((p) => (
+      <img src={p.preview} width={p.previewW} height={p.previewH} alt="" loading="lazy" decoding="async" />
+    ))}
+  </div>
+</a>
+
+<style>
+  .gp {
+    display: grid;
+    gap: 1.6rem;
+    margin-top: 2.4rem;
+    padding: 1.6rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    text-decoration: none;
+    transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .gp:hover { border-color: var(--clay); transform: translateY(-2px); }
+  @media (min-width: 680px) {
+    .gp { grid-template-columns: 1fr 232px; align-items: center; gap: 2rem; }
+  }
+
+  .gp-copy .eyebrow { display: block; margin-bottom: 0.7rem; }
+  .gp-copy h2 {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    color: var(--ink);
+    margin: 0 0 0.5rem;
+  }
+  .gp-copy p { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.65; margin: 0 0 0.9rem; }
+  .gp-cta { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--clay-deep); font-weight: 650; font-size: 0.95rem; }
+  .gp-cta :global(.icon) { transition: transform var(--dur) var(--ease); }
+  .gp:hover .gp-cta :global(.icon) { transform: translateX(3px); }
+
+  /* Three charts fanned like a stack of printed pages. Overlapped rather than
+     tiled, because at this width three full thumbnails would each be too small
+     to read as a pattern. */
+  .gp-art { display: flex; justify-content: center; }
+  .gp-art img {
+    width: 84px; height: auto;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    box-shadow: var(--shadow-sm);
+  }
+  .gp-art img:nth-child(1) { transform: rotate(-5deg); }
+  .gp-art img:nth-child(2) { margin: 0 -14px; z-index: 1; }
+  .gp-art img:nth-child(3) { transform: rotate(5deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .gp, .gp-cta :global(.icon) { transition: none; }
+  }
+</style>

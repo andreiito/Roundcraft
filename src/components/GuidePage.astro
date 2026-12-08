@@ -1,6 +1,7 @@
 ---
 import GuideSchema from './GuideSchema.astro';
 import GuideSteps from './GuideSteps.astro';
+import GuidePatterns from './GuidePatterns.astro';
 import { type Lang } from '../i18n/utils';
 
 interface Props {
@@ -61,6 +62,10 @@ const t = {
         this without us is the only version worth her trust. No popup, no
         sticky bar, no email gate. */}
     <GuideSteps lang={lang} campaign={campaign} />
+
+    {/* After the ask, never before it: the other free thing on the site, for
+        a reader who is not installing today. */}
+    <GuidePatterns lang={lang} />
   </div>
 </section>
 

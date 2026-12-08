@@ -1,6 +1,7 @@
 ---
 import { useTranslations, localizedPath, type Lang } from '../i18n/utils';
 import { playUrl, ETSY_URL, COFFEE_URL, EMAIL } from '../data/site';
+import { publishedGuides } from '../data/guides';
 
 interface Props {
   lang: Lang;
@@ -9,10 +10,13 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const year = 2026;
 
+const hasGuides = (await publishedGuides(lang)).length > 0;
+
 const product = [
   { href: `${localizedPath('/', lang)}#features`, label: t('nav.features') },
   { href: localizedPath('/pricing', lang), label: t('nav.pricing') },
   { href: `${localizedPath('/patterns', lang)}/`, label: t('nav.patterns') },
+  ...(hasGuides ? [{ href: `${localizedPath('/guides', lang)}/`, label: t('nav.guides') }] : []),
   { href: `${localizedPath('/studio', lang)}/`, label: t('nav.studio') },
 ];
 const more = [

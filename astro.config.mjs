@@ -33,18 +33,25 @@ function withCanonicalSlash(rawUrl) {
   return url.href;
 }
 
-/** Guides that are actually published. A guide in review is `draft: true`, so
- *  its page is never generated, and while none is published the /guides index
- *  has nothing on it: announcing an empty page in the sitemap invites Google to
- *  crawl it and judge it. Read as text because this file is loaded before the
- *  TS pipeline and cannot import the content collection. */
+/** Guides that are actually published, counted PER LANGUAGE. A guide in review
+ *  is `draft: true`, so its page is never generated, and a language with none
+ *  published has a /guides index with nothing on it: announcing an empty page in
+ *  the sitemap invites Google to crawl it and find the noindex this site puts
+ *  there, which is a contradiction rather than an instruction. Counting both
+ *  languages together got that wrong the moment one of them shipped first. Read
+ *  as text because this file is loaded before the TS pipeline and cannot import
+ *  the content collection. */
 const PUBLISHED_GUIDES = (() => {
+  const by = { en: 0, es: 0 };
   const dir = new URL('./src/content/guides/', import.meta.url);
-  if (!existsSync(dir)) return 0;
-  return readdirSync(dir)
-    .filter((f) => f.endsWith('.md'))
-    .filter((f) => !/^draft:\s*true\s*$/m.test(readFileSync(new URL(f, dir), 'utf8')))
-    .length;
+  if (!existsSync(dir)) return by;
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.md'))) {
+    const raw = readFileSync(new URL(f, dir), 'utf8');
+    if (/^draft:\s*true\s*$/m.test(raw)) continue;
+    const lang = raw.match(/^lang:\s*(\w+)/m)?.[1];
+    if (lang in by) by[lang] += 1;
+  }
+  return by;
 })();
 
 /** Slug -> display name, read straight off the pattern JSON. This file is
@@ -129,7 +136,10 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
-      filter: (url) => PUBLISHED_GUIDES > 0 || !/\/guides(\/|$)/.test(new URL(url).pathname),
+      filter: (url) => {
+        const m = new URL(url).pathname.match(/^\/(es\/)?guides(\/|$)/);
+        return !m || PUBLISHED_GUIDES[m[1] ? 'es' : 'en'] > 0;
+      },
       serialize(item) {
         item.url = withCanonicalSlash(item.url);
         if (item.links) {

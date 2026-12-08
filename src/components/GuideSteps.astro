@@ -198,7 +198,7 @@ const c = {
   </div>
 
   <div class="gs-sign">
-    <img class="gs-logo" src="/img/logo-mark.png" width="52" height="52" alt="" loading="lazy" decoding="async" />
+    <img class="gs-logo" src="/img/logo-lockup.png" width="760" height="807" alt="" loading="lazy" decoding="async" />
     <p class="gs-tagline">{c.tagline}</p>
     <p class="gs-act">
       <a class="btn btn-primary btn-lg" href={playUrl(`guide-${campaign}`)}
@@ -334,7 +334,9 @@ const c = {
     background: var(--clay-wash);
     border-radius: var(--r-md);
   }
-  .gs-logo { width: 52px; height: 52px; display: block; margin: 0 auto 0.8rem; }
+  /* The lockup, the same asset the footer uses: the bare mark alone read as a
+     stray icon above the tagline rather than as a signature. */
+  .gs-logo { width: 86px; height: auto; display: block; margin: 0 auto 0.9rem; }
   .gs-tagline {
     font-family: var(--font-display);
     font-size: 1.32rem;
