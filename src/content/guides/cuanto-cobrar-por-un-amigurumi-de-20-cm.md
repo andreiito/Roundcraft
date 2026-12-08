@@ -159,7 +159,7 @@ Con los números del principio, la cuenta exacta queda así, en el mismo orden e
 Mano de obra   8.00 h × $40       $320
 Materiales                        $120
                                  ─────
-                                  $440   ← sobre esto se calcula la ganancia
+                                  $440   ← la ganancia va sobre esto
 Ganancia       40%                $176
                                  ─────
 Total                             $616

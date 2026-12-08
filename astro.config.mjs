@@ -114,6 +114,13 @@ export default defineConfig({
   // because nearly every visitor arrives from Ravelry on a first visit, where
   // one less round trip beats a cache that will not be reused.
   build: { format: 'preserve', inlineStylesheets: 'always' },
+  // The only fenced blocks on the site are the guides' arithmetic: a labour
+  // line, a materials line, a total. Shiki inlines `background-color:#24292e`
+  // on every <pre>, which dropped a black terminal box into the middle of a
+  // cream editorial page, and an inline style cannot be themed away. Nothing
+  // here is code, so the highlighter is off and src/styles/global.css owns
+  // the block in both colour schemes.
+  markdown: { syntaxHighlight: false },
   i18n: {
     locales: ['en', 'es'],
     defaultLocale: 'en',

@@ -226,6 +226,31 @@ p { text-wrap: pretty; }
 }
 .prose blockquote p:last-child { margin-bottom: 0; }
 .prose code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 5px; }
+/* The worked calculation. Sized so the widest line (68 characters) clears the
+   70ch column without scrolling on a desktop; narrower viewports scroll it
+   sideways rather than wrapping, because a wrapped column of figures stops
+   being a column of figures. */
+.prose pre {
+  margin: 1.5em 0;
+  padding: 1.15em 1.25em;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow-x: auto;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  line-height: 1.8;
+}
+/* Without this the inline-code rule above paints a second background and its
+   own padding on every line inside the block. */
+.prose pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  color: inherit;
+}
 
 /* --- Scroll reveal (progressive enhancement) ----------------------------- */
 /* Only hidden once the script has run, and never above the fold: first paint
