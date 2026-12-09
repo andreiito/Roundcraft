@@ -1,0 +1,35 @@
+{
+  "slug": "capybara-mandarin",
+  "name": "Capybara With a Mandarin",
+  "width": 53,
+  "height": 43,
+  "colors": 3,
+  "publishedAt": "2026-12-09",
+  "tags": [
+    "tapestry",
+    "animals",
+    "beginner"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet capybara pattern: a calm capybara with a mandarin orange on its head, 3 colors, 53x43 stitches. Beginner tapestry chart, printable PDF.",
+      "about": "A capybara in profile, eyes half closed and completely unbothered, with a mandarin orange balanced on its head. Three colors (cream, chocolate brown and orange), worked flat in single crochet with no shaping and two or three color changes in most rows, six at most. Finishes about 33 by 27 cm (13 by 10.5 in), a good size for a tote bag panel, a cushion front or a framed piece for the capybara fan in your life.",
+      "bullets": [
+        "Three-color symbol chart that stays clear in black and white",
+        "Row-by-row written pattern listing every color run and the RS/WS side",
+        "Yarn legend with stitch counts for cream, brown and orange",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis capibara: una capibara tranquila con una mandarina en la cabeza, 3 colores, 53x43 puntos. Chart tapestry fácil, PDF imprimible.",
+      "about": "Una capibara de perfil, con los ojos entrecerrados y cero preocupaciones, que lleva una mandarina en equilibrio sobre la cabeza. Tres colores (crema, café chocolate y naranja), tejida plana a crochet en punto bajo, sin aumentos ni disminuciones, con dos o tres cambios de color en la mayoría de las vueltas y seis como máximo. Mide unos 33 por 27 cm al terminar: queda bien como panel de una tote bag, frente de cojín o cuadro de ganchillo para quien ama a las capibaras.",
+      "bullets": [
+        "Chart de símbolos a tres colores que sigue claro en blanco y negro",
+        "Patrón escrito vuelta a vuelta con cada tramo de color y el lado RS/WS",
+        "Leyenda de hilos con los puntos de crema, café y naranja",
+        "PDF para imprimir, tamaño carta"
+      ]
+    }
+  }
+}

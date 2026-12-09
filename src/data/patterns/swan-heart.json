@@ -1,0 +1,36 @@
+{
+  "slug": "swan-heart",
+  "name": "Swan Heart",
+  "width": 52,
+  "height": 42,
+  "colors": 2,
+  "publishedAt": "2026-12-09",
+  "tags": [
+    "tapestry",
+    "animals",
+    "holiday",
+    "beginner"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet swan heart pattern: two swans whose necks form a heart, 2 colors, 52x42 stitches. Valentine's tapestry chart, printable PDF in EN and ES.",
+      "about": "Two swans face each other and their curved necks draw a heart between them, cream on a deep rose background. Two colors, worked flat in single crochet with no shaping and about four color changes a row, eight at most where the necks cross the row. Finishes about 32 by 26 cm (12.5 by 10 in), ready to become a Valentine's Day cushion, a wedding or anniversary gift, a tote bag panel or a framed wall hanging.",
+      "bullets": [
+        "Two-color symbol chart, mirror-symmetric and easy to check as you go",
+        "Written instructions for every row with color runs and the RS/WS side",
+        "Yarn legend with the stitch count for rose and cream",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis cisnes en corazón: dos cisnes cuyos cuellos forman un corazón, 2 colores, 52x42 puntos. Chart tapestry San Valentín, PDF.",
+      "about": "Dos cisnes frente a frente cuyos cuellos curvos dibujan un corazón entre ellos, en crema sobre un fondo rosa intenso. Dos colores, tejido plano en punto bajo, sin aumentos ni disminuciones, con unos cuatro cambios de color por vuelta y ocho como máximo donde los cuellos cruzan la vuelta. Te queda en unos 32 por 26 cm, listo para un cojín de San Valentín, un regalo de boda o aniversario, el frente de una tote bag o un tapiz de ganchillo enmarcado.",
+      "bullets": [
+        "Chart de símbolos a dos colores, simétrico y fácil de revisar sobre la marcha",
+        "Instrucciones escritas de cada vuelta con sus tramos de color y el lado RS/WS",
+        "Leyenda de hilos con los puntos de rosa y de crema",
+        "PDF listo para imprimir, tamaño carta"
+      ]
+    }
+  }
+}

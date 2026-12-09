@@ -506,6 +506,39 @@
       "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/wolf.rcpattern",
       "sha256": "93fb14f46050d5e307b1dcdfebb21952afbb57ecb18e7a03a1d9500fcecfab3d",
       "page": "https://andreiito.github.io/Roundcraft/patterns/wolf.html"
+    },
+    {
+      "slug": "rat-with-a-knife",
+      "name": "Rat With a Knife",
+      "width": 49,
+      "height": 48,
+      "colors": 2,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/rat-with-a-knife-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/rat-with-a-knife.rcpattern",
+      "sha256": "cedd783cc7ae228e63df78bbd79afd76113d987be4a9d8dcb47a53b15c5dfe29",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/rat-with-a-knife.html"
+    },
+    {
+      "slug": "capybara-mandarin",
+      "name": "Capybara With a Mandarin",
+      "width": 53,
+      "height": 43,
+      "colors": 3,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/capybara-mandarin-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/capybara-mandarin.rcpattern",
+      "sha256": "beaa445755b2bc769b0fe27da919e015d36a564175e153e953d71d2c3965044c",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/capybara-mandarin.html"
+    },
+    {
+      "slug": "swan-heart",
+      "name": "Swan Heart",
+      "width": 52,
+      "height": 42,
+      "colors": 2,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/swan-heart-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/swan-heart.rcpattern",
+      "sha256": "e1255b78ffc89a00a82a606c722369899a90bdafebb1c1c446d4e9cb1a9334a4",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/swan-heart.html"
     }
   ]
 }

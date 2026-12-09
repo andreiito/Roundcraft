@@ -1,0 +1,35 @@
+{
+  "slug": "rat-with-a-knife",
+  "name": "Rat With a Knife",
+  "width": 49,
+  "height": 48,
+  "colors": 2,
+  "publishedAt": "2026-12-09",
+  "tags": [
+    "tapestry",
+    "animals",
+    "beginner"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet rat pattern: a scowling rat holding up a kitchen knife, 2 colors, 49x48 stitches. Beginner tapestry chart, printable PDF in EN and ES.",
+      "about": "A rat stands upright in side view, long tail curled around behind it, brow lowered, gripping a blade pointed at the sky. Two colors (cream and black) in single crochet, worked flat with no shaping and about four color changes a row, six at most, so it suits a first tapestry project. Finishes about 31 by 30 cm (12 by 12 in): stitch it into a shoulder bag, a pillow, a back panel for a jacket or a square to hang over a desk.",
+      "bullets": [
+        "Two-color symbol chart, easy to follow on paper or on screen",
+        "Written instructions for every row, with each color run and the RS/WS side",
+        "Yarn legend with the stitch count for cream and black",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis rata con cuchillo: una rata ceñuda que alza un cuchillo de cocina, 2 colores, 49x48 puntos. Chart tapestry fácil, PDF imprimible.",
+      "about": "Una rata de pie, vista de lado, con la larga cola enroscada a su espalda y las cejas bajas, empuña una hoja que apunta al cielo. Dos colores (crema y negro) en punto bajo, en plano y sin aumentos, con unos cuatro cambios de color por vuelta y seis como máximo: ideal como primer proyecto de tapestry crochet. Mide unos 31 por 30 cm. Conviértela en un bolso de hombro, una almohada, un parche para la espalda de una chamarra o un cuadro de ganchillo sobre tu escritorio.",
+      "bullets": [
+        "Chart de símbolos a dos colores, cómodo en papel o en pantalla",
+        "Instrucciones escritas para cada vuelta, con sus tramos de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos de crema y de negro",
+        "PDF listo para imprimir, tamaño carta"
+      ]
+    }
+  }
+}
