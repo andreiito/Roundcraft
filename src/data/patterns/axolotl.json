@@ -1,0 +1,35 @@
+{
+  "slug": "axolotl",
+  "name": "Axolotl",
+  "width": 60,
+  "height": 36,
+  "colors": 3,
+  "publishedAt": "2026-12-09",
+  "tags": [
+    "tapestry",
+    "animals",
+    "beginner"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet axolotl pattern: a smiling axolotl face with pink gills, 3 colors, 60x36 stitches. Beginner tapestry chart, printable PDF in EN and ES.",
+      "about": "A smiling axolotl face, blushing cheeks and three feathery gills fanning out on each side, in pink on a dark teal background. Three colors, worked flat in single crochet with no shaping and about four color changes a row, eight at most across the gills. Finishes about 38 by 22 cm (15 by 8.5 in), a wide shape that suits a lumbar cushion, a tote bag panel, a pencil case front or a wall hanging for a kid's room.",
+      "bullets": [
+        "Three-color symbol chart, mirror-symmetric so mistakes are easy to spot",
+        "Written pattern for every row with each color run and the RS/WS side",
+        "Yarn legend with stitch counts for teal, pink and deep pink",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis ajolote: carita sonriente de ajolote con branquias rosas, 3 colores, 60x36 puntos. Chart tapestry fácil, PDF imprimible.",
+      "about": "La carita sonriente de un ajolote, con las mejillas sonrosadas y tres branquias que se abren a cada lado, en rosa sobre un fondo verde azulado oscuro. Tres colores, tejido plano a crochet en punto bajo, sin aumentos, con unos cuatro cambios de color por vuelta y ocho como máximo a la altura de las branquias. Mide unos 38 por 22 cm, una forma alargada que va perfecta en un cojín rectangular, el frente de una tote bag, un estuche o un tapiz de ganchillo para un cuarto infantil.",
+      "bullets": [
+        "Chart de símbolos a tres colores, simétrico para detectar errores rápido",
+        "Patrón escrito de cada vuelta con sus tramos de color y el lado RS/WS",
+        "Leyenda de hilos con los puntos de verde azulado, rosa y rosa intenso",
+        "PDF para imprimir, tamaño carta"
+      ]
+    }
+  }
+}

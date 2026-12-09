@@ -1,0 +1,36 @@
+{
+  "slug": "snail",
+  "name": "Snail",
+  "width": 53,
+  "height": 32,
+  "colors": 3,
+  "publishedAt": "2026-12-09",
+  "tags": [
+    "tapestry",
+    "animals",
+    "nature",
+    "intermediate"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet snail pattern: a cottagecore snail with a spiral shell on moss green, 3 colors, 53x32 stitches. Tapestry chart, printable PDF in EN and ES.",
+      "about": "A smiling snail gliding along with antennae up and a caramel spiral shell, set on a moss green background. Three colors in single crochet, worked flat with no shaping; most rows carry about six color changes and the spiral pushes a few to twelve, so it is a good next step once you know tapestry basics. Finishes about 33 by 20 cm (13 by 8 in): make it a garden cushion, a tote bag panel, a framed cottagecore piece or a small wall hanging.",
+      "bullets": [
+        "Three-color symbol chart with the spiral laid out stitch by stitch",
+        "Row-by-row written instructions listing every color run and the RS/WS side",
+        "Yarn legend with the stitch count for moss, cream and caramel",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis caracol: caracol cottagecore con concha en espiral sobre verde musgo, 3 colores, 53x32 puntos. Chart tapestry, PDF imprimible.",
+      "about": "Un caracol sonriente que avanza con las antenas en alto y su concha en espiral color caramelo, sobre un fondo verde musgo. Tres colores en punto bajo, en plano y sin aumentos; la mayoría de las vueltas llevan unos seis cambios de color y la espiral sube algunas a doce, así que es un buen siguiente paso si ya conoces lo básico del tapestry crochet. Queda en unos 33 por 20 cm: conviértelo en un cojín para el jardín, el frente de una tote bag, un cuadro de ganchillo cottagecore o un tapiz pequeño.",
+      "bullets": [
+        "Chart de símbolos a tres colores con la espiral marcada punto por punto",
+        "Instrucciones escritas vuelta a vuelta con cada tramo de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos de musgo, crema y caramelo",
+        "PDF listo para imprimir, tamaño carta"
+      ]
+    }
+  }
+}

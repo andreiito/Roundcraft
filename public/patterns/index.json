@@ -539,6 +539,28 @@
       "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/swan-heart.rcpattern",
       "sha256": "e1255b78ffc89a00a82a606c722369899a90bdafebb1c1c446d4e9cb1a9334a4",
       "page": "https://andreiito.github.io/Roundcraft/patterns/swan-heart.html"
+    },
+    {
+      "slug": "axolotl",
+      "name": "Axolotl",
+      "width": 60,
+      "height": 36,
+      "colors": 3,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/axolotl-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/axolotl.rcpattern",
+      "sha256": "2dfc6d089c82d382001a491f92ac1dd8f2590a1499f28ebae0b9e435b333553c",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/axolotl.html"
+    },
+    {
+      "slug": "snail",
+      "name": "Snail",
+      "width": 53,
+      "height": 32,
+      "colors": 3,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/snail-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/snail.rcpattern",
+      "sha256": "319baef25ea9b65cb9b081d03e5abc0bc7287283961c6a5a15c4261f52d462a2",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/snail.html"
     }
   ]
 }
