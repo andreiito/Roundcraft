@@ -1,0 +1,36 @@
+{
+  "slug": "mountain-sunset",
+  "name": "Mountain Sunset",
+  "width": 52,
+  "height": 52,
+  "colors": 4,
+  "publishedAt": "2026-12-10",
+  "tags": [
+    "tapestry",
+    "nature",
+    "decor",
+    "beginner"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet mountain pattern: a boho sunset landscape in a circle, snowy peak and sun, 4 colors, 52x52 stitches. Tapestry chart, PDF in EN and ES.",
+      "about": "A round mountain landscape at sunset: a snow capped peak, a terracotta range and dark green hills under a mustard sky with a cream sun. Four colors in single crochet, worked flat with no shaping, and the slopes climb in even steps, so rows carry three or four color changes on average and never more than eight. Finishes about 32 by 32 cm (12.5 by 12.5 in): make it a tote bag panel, a cushion front, a round wall hanging for a cabin or a gift for someone who loves hiking.",
+      "bullets": [
+        "Four-color symbol chart of the full circle, stitch by stitch",
+        "Row-by-row written instructions with every color run and the RS/WS side",
+        "Yarn legend with the stitch count for cream, mustard, terracotta and green",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis de montañas: paisaje boho al atardecer en un círculo, con pico nevado y sol, 4 colores, 52x52 puntos. Chart tapestry y PDF.",
+      "about": "Un paisaje de montañas al atardecer dentro de un círculo: un pico nevado, una cordillera terracota y colinas verde oscuro bajo un cielo mostaza con el sol en crema. Cuatro colores en punto bajo, en plano y sin aumentos; las laderas suben en escalones parejos y cada vuelta lleva entre tres y cuatro cambios de color, nunca más de ocho. Queda en unos 32 por 32 cm: tejido a gancho queda perfecto en el frente de una tote bag, un cojín, un tapiz redondo para la cabaña o un regalo para quien ama la montaña.",
+      "bullets": [
+        "Chart de símbolos a cuatro colores con el círculo completo, punto por punto",
+        "Instrucciones escritas vuelta a vuelta con cada tramo de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos de crema, mostaza, terracota y verde",
+        "PDF listo para imprimir, tamaño carta"
+      ]
+    }
+  }
+}

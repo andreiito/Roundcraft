@@ -1,0 +1,36 @@
+{
+  "slug": "monstera",
+  "name": "Monstera Leaf",
+  "width": 62,
+  "height": 66,
+  "colors": 3,
+  "publishedAt": "2026-12-10",
+  "tags": [
+    "tapestry",
+    "nature",
+    "decor",
+    "intermediate"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet monstera leaf pattern: a split leaf plant on a boho terracotta arch, 3 colors, 62x66 stitches. Tapestry chart, printable PDF in EN and ES.",
+      "about": "A monstera leaf with its split edges and fenestration holes, set on a soft terracotta arch with a cream midrib. Three colors in single crochet, worked flat with no shaping; the slits push rows to about six color changes on average and up to fourteen, so it suits someone with a couple of tapestry projects behind them. Finishes about 39 by 41 cm (15.5 by 16 in): make it a plant lover's cushion, a tote bag panel, a boho wall hanging or a gift for anyone with a jungle of house plants.",
+      "bullets": [
+        "Three-color symbol chart with every leaf slit placed stitch by stitch",
+        "Written row-by-row instructions naming each color run and the RS/WS side",
+        "Yarn legend with the stitch count for cream, terracotta and leaf green",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis de hoja de monstera: planta boho sobre un arco terracota, 3 colores, 62x66 puntos. Chart tapestry, PDF imprimible en EN y ES.",
+      "about": "Una hoja de monstera con sus cortes y agujeros, sobre un arco terracota suave y con el nervio central en crema. Tres colores en punto bajo, en plano y sin aumentos; los cortes de la hoja dan unos seis cambios de color por vuelta y hasta catorce en las más cargadas, así que va bien si ya tejiste un par de proyectos de tapestry crochet. Queda en unos 39 por 41 cm: hazlo cojín para quien ama las plantas, frente de una tote bag, tapiz boho de ganchillo o regalo para alguien con la casa llena de macetas.",
+      "bullets": [
+        "Chart de símbolos a tres colores con cada corte de la hoja marcado punto por punto",
+        "Instrucciones vuelta a vuelta con cada tramo de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos de crema, terracota y verde hoja",
+        "PDF listo para imprimir, tamaño carta"
+      ]
+    }
+  }
+}

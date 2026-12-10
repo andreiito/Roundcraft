@@ -1,0 +1,36 @@
+{
+  "slug": "moon-cat",
+  "name": "Moon Cat",
+  "width": 61,
+  "height": 66,
+  "colors": 3,
+  "publishedAt": "2026-12-10",
+  "tags": [
+    "tapestry",
+    "animals",
+    "space",
+    "beginner"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet moon cat pattern: a black cat silhouette sitting on a crescent moon with stars, 3 colors, 61x66 stitches. Tapestry chart, printable PDF.",
+      "about": "A black cat sitting on a golden crescent moon, looking up at three stars, with its tail hanging over the moon's edge. Three colors in single crochet, worked flat with no shaping; the cat is one solid silhouette, so rows average under four color changes and never pass eight, far more approachable than its size suggests. Finishes about 38 by 41 cm (15 by 16 in): make it a cushion, a tote bag panel, a celestial wall hanging or a gift for a black cat owner, for Halloween or any night of the year.",
+      "bullets": [
+        "Three-color symbol chart with the cat, moon and stars laid out stitch by stitch",
+        "Row-by-row written instructions listing each color run and the RS/WS side",
+        "Yarn legend with the stitch count for cream, gold and black",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis gato en la luna: silueta de gato negro sentado en una luna creciente con estrellas, 3 colores, 61x66 puntos. Chart tapestry.",
+      "about": "Un gato negro sentado sobre una luna creciente dorada, mirando tres estrellas, con la cola colgando por el borde de la luna. Tres colores en punto bajo, en plano y sin aumentos; el gato es una sola silueta, de modo que las vueltas promedian menos de cuatro cambios de color y nunca pasan de ocho, mucho más fácil de lo que su tamaño aparenta. Queda en unos 38 por 41 cm: conviértelo en cojín, frente de una tote bag, tapiz de ganchillo celestial o regalo para quien tiene un gato negro, en Halloween o cualquier noche.",
+      "bullets": [
+        "Chart de símbolos a tres colores con el gato, la luna y las estrellas punto por punto",
+        "Instrucciones escritas vuelta a vuelta con cada tramo de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos de crema, dorado y negro",
+        "PDF listo para imprimir, tamaño carta"
+      ]
+    }
+  }
+}

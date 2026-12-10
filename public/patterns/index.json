@@ -561,6 +561,39 @@
       "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/snail.rcpattern",
       "sha256": "319baef25ea9b65cb9b081d03e5abc0bc7287283961c6a5a15c4261f52d462a2",
       "page": "https://andreiito.github.io/Roundcraft/patterns/snail.html"
+    },
+    {
+      "slug": "mountain-sunset",
+      "name": "Mountain Sunset",
+      "width": 52,
+      "height": 52,
+      "colors": 4,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/mountain-sunset-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/mountain-sunset.rcpattern",
+      "sha256": "a01e06a493f0e19123affd6f19dc59eff0ecdaa9d97dad2216243c3242072c40",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/mountain-sunset.html"
+    },
+    {
+      "slug": "monstera",
+      "name": "Monstera Leaf",
+      "width": 62,
+      "height": 66,
+      "colors": 3,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/monstera-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/monstera.rcpattern",
+      "sha256": "fa103c93fe627a6f91a7dc418667ca36d0d2c2fc22cb11a8f5fbbbab7bb18057",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/monstera.html"
+    },
+    {
+      "slug": "moon-cat",
+      "name": "Moon Cat",
+      "width": 61,
+      "height": 66,
+      "colors": 3,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/moon-cat-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/moon-cat.rcpattern",
+      "sha256": "5ddfa9fffdd2e837e0a8353b54436abfc887d7e5a88be2d7ad636b38af93cdb4",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/moon-cat.html"
     }
   ]
 }
