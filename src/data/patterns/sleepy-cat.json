@@ -1,0 +1,35 @@
+{
+  "slug": "sleepy-cat",
+  "name": "Sleepy Cat",
+  "width": 61,
+  "height": 58,
+  "colors": 3,
+  "publishedAt": "2026-12-11",
+  "tags": [
+    "tapestry",
+    "animals",
+    "intermediate"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet sleeping cat pattern: a ginger cat curled up asleep with Zzz on a navy night background, 3 colors, 61x58 stitches. Tapestry chart, PDF.",
+      "about": "A ginger cat curled up asleep with its eyes closed, paws tucked under its chin and tail wrapped around, while three Zzz float up into a navy night. Three colors in single crochet, worked flat with no shaping; rows average under five color changes and the face and paws push a few to fourteen. Finishes about 38 by 36 cm (15 by 14 in): make it a bedroom cushion, a cozy tote bag panel, a wall hanging for a reading nook or a gift for an orange cat owner.",
+      "bullets": [
+        "Three-color symbol chart with the face, paws and Zzz placed stitch by stitch",
+        "Row-by-row written instructions listing each color run and the RS/WS side",
+        "Yarn legend with the stitch count for navy, ginger and cream",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis gato dormido: gato naranja hecho bolita con Zzz sobre fondo azul noche, 3 colores, 61x58 puntos. Chart tapestry y PDF imprimible.",
+      "about": "Un gato naranja dormido hecho bolita, con los ojos cerrados, las patitas bajo la barbilla y la cola rodeándolo, mientras tres Zzz suben hacia un cielo azul noche. Tres colores en punto bajo, en plano y sin aumentos; las vueltas promedian menos de cinco cambios de color y la cara y las patitas llevan algunas a catorce. Queda en unos 38 por 36 cm: conviértelo en cojín para la recámara, frente de una tote bag, tapiz de ganchillo para tu rincón de lectura o regalo para quien tiene un gato naranja.",
+      "bullets": [
+        "Chart de símbolos a tres colores con la cara, las patitas y las Zzz punto por punto",
+        "Instrucciones escritas vuelta a vuelta con cada tramo de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos de azul, naranja y crema",
+        "PDF listo para imprimir, tamaño carta"
+      ]
+    }
+  }
+}

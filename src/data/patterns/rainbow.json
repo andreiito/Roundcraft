@@ -1,0 +1,35 @@
+{
+  "slug": "rainbow",
+  "name": "Rainbow",
+  "width": 64,
+  "height": 37,
+  "colors": 8,
+  "publishedAt": "2026-12-11",
+  "tags": [
+    "tapestry",
+    "decor",
+    "intermediate"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet rainbow pattern: a six color rainbow with fluffy white clouds on a sky blue background, 64x37 stitches. Tapestry chart, PDF in EN and ES.",
+      "about": "A classic rainbow in red, orange, yellow, green, blue and purple, with a white cloud at each end, on a light sky blue background. Eight colors in single crochet, worked flat with no shaping; rows average six or seven color changes and reach sixteen where every band crosses, so it suits someone with a little tapestry practice. Finishes about 40 by 23 cm (15.5 by 9 in): make it a nursery wall hanging, a baby blanket panel, a cheerful tote bag front or a gift for a new arrival.",
+      "bullets": [
+        "Eight-color symbol chart with every band and cloud placed stitch by stitch",
+        "Row-by-row written instructions with each color run and the RS/WS side",
+        "Yarn legend with the stitch count for the sky, six bands and the clouds",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis de arcoíris: seis colores con nubes blancas sobre cielo azul claro, 64x37 puntos. Chart tapestry y PDF imprimible en EN y ES.",
+      "about": "Un arcoíris clásico en rojo, naranja, amarillo, verde, azul y morado, con una nube blanca en cada extremo, sobre un cielo azul claro. Ocho colores en punto bajo, en plano y sin aumentos; las vueltas llevan de seis a siete cambios de color en promedio y hasta dieciséis donde se cruzan todas las bandas, así que va bien si ya practicaste algo de tapestry crochet. Queda en unos 40 por 23 cm: tejido a gancho luce como tapiz para el cuarto del bebé, panel de una cobija, frente alegre de una tote bag o regalo de bienvenida.",
+      "bullets": [
+        "Chart de símbolos a ocho colores con cada banda y nube punto por punto",
+        "Instrucciones escritas vuelta a vuelta con cada tramo de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos del cielo, las seis bandas y las nubes",
+        "PDF listo para imprimir, tamaño carta"
+      ]
+    }
+  }
+}

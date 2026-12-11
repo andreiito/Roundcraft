@@ -594,6 +594,39 @@
       "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/moon-cat.rcpattern",
       "sha256": "5ddfa9fffdd2e837e0a8353b54436abfc887d7e5a88be2d7ad636b38af93cdb4",
       "page": "https://andreiito.github.io/Roundcraft/patterns/moon-cat.html"
+    },
+    {
+      "slug": "rainbow",
+      "name": "Rainbow",
+      "width": 64,
+      "height": 37,
+      "colors": 8,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/rainbow-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/rainbow.rcpattern",
+      "sha256": "e8ae4632880072dfcb09fe9fdf43e60e7f5e0b3ed15d677b01f7de03df0a1038",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/rainbow.html"
+    },
+    {
+      "slug": "strawberry",
+      "name": "Strawberry",
+      "width": 48,
+      "height": 49,
+      "colors": 4,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/strawberry-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/strawberry.rcpattern",
+      "sha256": "8e0d542542d09cf8747140dd6d2aa2e81f7445446582bbe42ed93f3ee981438f",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/strawberry.html"
+    },
+    {
+      "slug": "sleepy-cat",
+      "name": "Sleepy Cat",
+      "width": 61,
+      "height": 58,
+      "colors": 3,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/sleepy-cat-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/sleepy-cat.rcpattern",
+      "sha256": "900997f152b4c8c5ebb0afdf0ba2b2679a0aa534f469fb794639c4c43f51f6e2",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/sleepy-cat.html"
     }
   ]
 }

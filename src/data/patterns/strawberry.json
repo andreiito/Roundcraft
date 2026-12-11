@@ -1,0 +1,36 @@
+{
+  "slug": "strawberry",
+  "name": "Strawberry",
+  "width": 48,
+  "height": 49,
+  "colors": 4,
+  "publishedAt": "2026-12-11",
+  "tags": [
+    "tapestry",
+    "nature",
+    "decor",
+    "beginner"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet strawberry pattern: a cottagecore strawberry with a leafy cap on a pink circle, 4 colors, 48x49 stitches. Tapestry chart, PDF in EN and ES.",
+      "about": "A ripe red strawberry with a green leafy cap, a curled stem and pink seeds, set on a soft pink circle. Four colors in single crochet, worked flat with no shaping; rows carry under five color changes on average and never more than ten, so it is a friendly first tapestry project. Finishes about 30 by 31 cm (12 by 12 in): make it a cottagecore cushion, a strawberry tote bag panel, a kitchen wall hanging or a sweet gift for a fruit lover.",
+      "bullets": [
+        "Four-color symbol chart with the leaves and seeds laid out stitch by stitch",
+        "Written row-by-row instructions naming every color run and the RS/WS side",
+        "Yarn legend with the stitch count for cream, pink, red and green",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis de fresa: fresa cottagecore con hojas y rabito sobre un círculo rosa, 4 colores, 48x49 puntos. Chart tapestry, PDF imprimible.",
+      "about": "Una fresa roja con su corona de hojas verdes, un rabito curvo y semillas rosas, sobre un círculo rosa suave. Cuatro colores en punto bajo, en plano y sin aumentos; las vueltas llevan menos de cinco cambios de color en promedio y nunca más de diez, ideal como primer proyecto de tapestry crochet. Queda en unos 30 por 31 cm: hazla cojín cottagecore, frente de una tote bag, cuadro de ganchillo para la cocina o un regalo dulce para quien ama las fresas.",
+      "bullets": [
+        "Chart de símbolos a cuatro colores con hojas y semillas punto por punto",
+        "Instrucciones vuelta a vuelta con cada tramo de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos de crema, rosa, rojo y verde",
+        "PDF listo para imprimir, tamaño carta"
+      ]
+    }
+  }
+}
