@@ -24,10 +24,8 @@ const copy = {
     empty: 'Nothing matches that yet.',
     emptyHint: 'Try another word, or clear the filters.',
     clear: 'Clear filters',
-    pagerLabel: 'Pattern pages',
-    prev: 'Previous page',
-    next: 'Next page',
-    pageLabel: 'Page {n}',
+    more: 'Show more patterns',
+    shown: 'Showing {shown} of {total}',
     free: 'Free',
     openInApp: 'Open in RoundCraft',
     details: 'Pattern details',
@@ -48,10 +46,8 @@ const copy = {
     empty: 'Todavía no hay nada que coincida.',
     emptyHint: 'Prueba con otra palabra o quita los filtros.',
     clear: 'Quitar filtros',
-    pagerLabel: 'Páginas de patrones',
-    prev: 'Página anterior',
-    next: 'Página siguiente',
-    pageLabel: 'Página {n}',
+    more: 'Ver más patrones',
+    shown: 'Mostrando {shown} de {total}',
     free: 'Gratis',
     openInApp: 'Abrir en RoundCraft',
     details: 'Ver el patrón',
@@ -61,8 +57,8 @@ const copy = {
   },
 }[lang];
 
-/** Page size, read back by the script below off the grid so the first paint and
- *  the paginator can never disagree about how many cards a page holds. */
+/** Cards per batch, read back by the script below off the grid so the first
+ *  paint and the "show more" button can never disagree about the batch size. */
 const PER_PAGE = 8;
 
 const detailHref = (slug: string) => `${localizedPath('/patterns', lang)}/${slug}`;
@@ -151,19 +147,17 @@ const haystack = (slug: string) => {
 
     <!-- The cards past the first page ship hidden so the first paint is already
          one page rather than the whole catalog collapsing once the script runs.
-         Without JavaScript there is no paginator to reach them, so undo it —
+         Without JavaScript there is no button to reach them, so undo it —
          !important because the rule above it carries Astro's scope attribute. -->
     <noscript><style>.pattern-card[hidden] { display: flex !important; }</style></noscript>
 
-    <nav class="pager" id="pattern-pager" aria-label={copy.pagerLabel} data-page-label={copy.pageLabel} hidden>
-      <button type="button" class="pg pg-arrow pg-prev" id="pattern-prev" aria-label={copy.prev}>
-        <Icon name="arrow" size={16} />
-      </button>
-      <div class="pg-nums" id="pattern-pages"></div>
-      <button type="button" class="pg pg-arrow" id="pattern-next" aria-label={copy.next}>
-        <Icon name="arrow" size={16} />
-      </button>
-    </nav>
+    <!-- "Show more" rather than numbered pages: in Baymard's product-list
+         testing, pagination was the pattern under which people browsed the
+         least of a catalog, and a load-more button the one that worked best. -->
+    <div class="more" id="pattern-more" hidden>
+      <p class="more-count" id="pattern-shown" data-tpl={copy.shown}></p>
+      <button type="button" class="btn btn-ghost" id="pattern-more-btn">{copy.more}</button>
+    </div>
 
     <div class="empty" id="pattern-empty" hidden>
       <p class="empty-title">{copy.empty}</p>
@@ -287,40 +281,13 @@ const haystack = (slug: string) => {
   .pc-details :global(.icon) { transition: transform var(--dur) var(--ease); }
   .pc-details:hover :global(.icon) { transform: translateX(3px); }
 
-  /* --- pager ---
-     The number buttons are built by the script below, so they carry no scope
-     attribute: everything that has to reach them is written as :global() under
-     the server-rendered .pager. */
-  .pager {
-    display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-    gap: 0.4rem;
+  /* --- show more --- */
+  .more {
+    display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
     margin-top: clamp(2rem, 1.4rem + 2vw, 3rem);
   }
-  .pager[hidden] { display: none; }
-  .pg-nums { display: flex; align-items: center; gap: 0.4rem; }
-
-  .pager :global(.pg) {
-    font: inherit; font-size: 0.92rem; font-weight: 600;
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 2.6rem; height: 2.6rem; padding: 0 0.7em;
-    color: var(--ink-soft);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r-pill);
-    cursor: pointer;
-    transition: color var(--dur) var(--ease), background var(--dur) var(--ease), border-color var(--dur) var(--ease);
-  }
-  .pager :global(.pg:hover:not(:disabled)) { border-color: var(--clay); color: var(--clay); }
-  .pager :global(.pg:disabled) { opacity: 0.4; cursor: default; }
-  .pager :global(.pg.is-on) { background: var(--clay-deep); border-color: var(--clay-deep); color: #fff; }
-  .pager :global(.pg-prev .icon) { transform: rotate(180deg); }
-  .pager :global(.pg-gap) { color: var(--ink-faint); padding: 0 0.15rem; user-select: none; }
-
-  @media (max-width: 480px) {
-    .pager { gap: 0.3rem; }
-    .pg-nums { gap: 0.3rem; }
-    .pager :global(.pg) { min-width: 2.3rem; height: 2.3rem; padding: 0 0.5em; font-size: 0.86rem; }
-  }
+  .more[hidden] { display: none; }
+  .more-count { color: var(--ink-faint); font-size: 0.92rem; margin: 0; }
 
   /* --- empty --- */
   .empty { text-align: center; padding: clamp(2.5rem, 2rem + 3vw, 4rem) 1rem; }
@@ -339,7 +306,7 @@ const haystack = (slug: string) => {
 </style>
 
 <script>
-  // Client-side filtering + pagination. The whole catalog ships in the HTML, so
+  // Client-side filtering + "show more". The whole catalog ships in the HTML, so
   // filtering is instant, search still spans every pattern rather than the page
   // you happen to be on, and with JavaScript disabled the page lists them all.
   const grid = document.getElementById('pattern-grid');
@@ -347,10 +314,9 @@ const haystack = (slug: string) => {
   const countEl = document.getElementById('pattern-count');
   const emptyEl = document.getElementById('pattern-empty');
   const clearBtn = document.getElementById('pattern-clear');
-  const pager = document.getElementById('pattern-pager');
-  const numsEl = document.getElementById('pattern-pages');
-  const prevBtn = document.getElementById('pattern-prev') as HTMLButtonElement | null;
-  const nextBtn = document.getElementById('pattern-next') as HTMLButtonElement | null;
+  const moreEl = document.getElementById('pattern-more');
+  const shownEl = document.getElementById('pattern-shown');
+  const moreBtn = document.getElementById('pattern-more-btn') as HTMLButtonElement | null;
 
   if (grid && countEl) {
     const PER_PAGE = Number(grid.dataset.perPage) || 9;
@@ -358,60 +324,18 @@ const haystack = (slug: string) => {
     const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
     const one = countEl.dataset.one || '1';
     const many = countEl.dataset.many || '{n}';
-    const pageLabel = pager?.dataset.pageLabel || 'Page {n}';
+    const shownTpl = shownEl?.dataset.tpl || '{shown} / {total}';
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let activeTag = '';
+    // How many batches are showing. Kept in ?page=N so the back button from a
+    // pattern returns the reader to as deep as they had loaded, and so links to
+    // the old numbered pages still open with that many cards.
     let page = readPage();
 
     function readPage() {
       const n = Number(new URLSearchParams(location.search).get('page'));
       return Number.isInteger(n) && n >= 1 ? n : 1;
     }
-
-    /** Which numbers the row shows: all of them up to 7 pages, then first, last
-     *  and current ±1 with the gaps collapsed to an ellipsis. */
-    const pageItems = (total: number): (number | null)[] => {
-      if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
-      const wanted = [1, page - 1, page, page + 1, total]
-        .filter((n) => n >= 1 && n <= total)
-        .sort((a, b) => a - b);
-      const out: (number | null)[] = [];
-      let last = 0;
-      for (const n of wanted) {
-        if (n === last) continue;
-        if (n - last > 1) out.push(null);
-        out.push(n);
-        last = n;
-      }
-      return out;
-    };
-
-    const renderPager = (total: number) => {
-      if (!pager || !numsEl) return;
-      pager.hidden = total <= 1;
-      if (total <= 1) { numsEl.replaceChildren(); return; }
-      if (prevBtn) prevBtn.disabled = page === 1;
-      if (nextBtn) nextBtn.disabled = page === total;
-      numsEl.replaceChildren(
-        ...pageItems(total).map((n) => {
-          if (n === null) {
-            const gap = document.createElement('span');
-            gap.className = 'pg-gap';
-            gap.setAttribute('aria-hidden', 'true');
-            gap.textContent = '…';
-            return gap;
-          }
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = n === page ? 'pg is-on' : 'pg';
-          b.dataset.page = String(n);
-          b.textContent = String(n);
-          b.setAttribute('aria-label', pageLabel.replace('{n}', String(n)));
-          if (n === page) b.setAttribute('aria-current', 'page');
-          return b;
-        }),
-      );
-    };
 
     const apply = () => {
       // Folded the same way data-text was folded at build time. The helper in
@@ -427,48 +351,45 @@ const haystack = (slug: string) => {
 
       const total = Math.max(1, Math.ceil(matched.length / PER_PAGE));
       if (page > total) page = total;
-      const start = (page - 1) * PER_PAGE;
-      const onPage = new Set(matched.slice(start, start + PER_PAGE));
+      const visible = matched.slice(0, page * PER_PAGE);
+      const onPage = new Set(visible);
 
       for (const card of cards) card.hidden = !onPage.has(card);
 
       countEl.textContent = matched.length === 1 ? one : many.replace('{n}', String(matched.length));
       if (emptyEl) emptyEl.hidden = matched.length !== 0;
       grid.hidden = matched.length === 0;
-      renderPager(total);
+      if (moreEl) moreEl.hidden = matched.length <= PER_PAGE;
+      if (shownEl) shownEl.textContent = shownTpl
+        .replace('{shown}', String(visible.length)).replace('{total}', String(matched.length));
+      if (moreBtn) moreBtn.hidden = visible.length >= matched.length;
+      return visible;
     };
 
-    /** ?page=N so the back button returns a reader to the page they were on
-     *  after they open a pattern. Filter changes replace rather than push, or
-     *  every keystroke would land in the history. */
-    const syncUrl = (mode: 'push' | 'replace') => {
+    /** Replace, never push: loading more is not a place the back button
+     *  should step through, it only has to remember the depth. */
+    const syncUrl = () => {
       const url = new URL(location.href);
       if (page > 1) url.searchParams.set('page', String(page));
       else url.searchParams.delete('page');
-      if (mode === 'push') history.pushState({ page }, '', url);
-      else history.replaceState({ page }, '', url);
+      history.replaceState({ page }, '', url);
     };
 
-    const goTo = (n: number) => {
-      if (n === page) return;
-      page = n;
-      apply();
-      syncUrl('push');
-      grid.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
-    };
+    moreBtn?.addEventListener('click', () => {
+      const before = page * PER_PAGE;
+      page += 1;
+      const visible = apply();
+      syncUrl();
+      // Keyboard and screen-reader users land on the first new card rather than
+      // staying on a button that may now be gone.
+      visible[before]?.querySelector<HTMLAnchorElement>('h2 a')?.focus({ preventScroll: !smooth });
+    });
 
     const refilter = () => {
       page = 1;
       apply();
-      syncUrl('replace');
+      syncUrl();
     };
-
-    numsEl?.addEventListener('click', (e) => {
-      const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-page]');
-      if (btn) goTo(Number(btn.dataset.page));
-    });
-    prevBtn?.addEventListener('click', () => goTo(Math.max(1, page - 1)));
-    nextBtn?.addEventListener('click', () => goTo(page + 1));
 
     window.addEventListener('popstate', () => {
       page = readPage();

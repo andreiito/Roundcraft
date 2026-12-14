@@ -1,0 +1,45 @@
+{
+  "_about": "Inputs to scripts/order-catalog.mjs, which writes src/data/order.json. Edit this file, never order.json. See the header of scripts/lib/catalog-order.mjs for what each field does.",
+  "vitrina": {
+    "layout": ["season", "pin", "pin", "pin", "new", "pin", "pin", "pin"],
+    "pins": ["no-internet-dino", "cat-with-a-knife", "sunflower", "yin-yang-cat-paws", "lighthouse", "abducted-cow"],
+    "newDays": 30,
+    "newPrefer": ["penguin"]
+  },
+  "recent": { "days": 21, "boost": 15 },
+  "evidence": {
+    "_source": "2026-12-14: Cloudflare entries per page over 10 weeks (rounded to 10 by the free tier) plus Ravelry favourites / 10 (yin-yang 138, dino 91). Plus 10 for Andre's known performers (cat-with-a-knife, abducted-cow). Refresh when the numbers move.",
+    "no-internet-dino": 39,
+    "yin-yang-cat-paws": 25,
+    "cat-with-a-knife": 21,
+    "abducted-cow": 21,
+    "lighthouse": 21,
+    "arrow": 20,
+    "bath-sign": 20,
+    "tabby-cat": 20,
+    "black-cat": 20,
+    "xmas-candy-cane": 11,
+    "spooky-sugar-skull": 11,
+    "sunflower": 11,
+    "stop-sign": 11,
+    "azulejo": 10,
+    "emoji-ily": 10,
+    "xmas-tree": 10,
+    "xmas-santa": 6,
+    "wolf": 5,
+    "raccoon-with-a-knife": 5
+  },
+  "seasons": [
+    { "name": "christmas", "match": { "series": ["christmas"] }, "months": [11, 12], "offSeason": "last" },
+    { "name": "spooky", "match": { "series": ["spooky"] }, "months": [9, 10], "offSeason": "last" },
+    { "name": "valentine", "match": { "slugs": ["swan-heart"] }, "months": [1, 2], "offSeason": "normal" }
+  ],
+  "buckets": [
+    { "name": "cats", "match": { "slugIncludes": "cat" } },
+    { "name": "animals", "match": { "tags": ["animals"] } },
+    { "name": "nature", "match": { "tags": ["nature"], "series": ["scenes"] } },
+    { "name": "decor", "match": { "series": ["signs"], "tags": ["lettering"], "slugs": ["lighthouse", "arrow", "pencil"] } },
+    { "name": "graphic", "match": {} }
+  ],
+  "rotation": ["animals", "nature", "cats", "decor", "season", "graphic"]
+}

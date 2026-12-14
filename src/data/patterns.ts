@@ -260,16 +260,15 @@ const sources = Object.values(
   import.meta.glob<{ default: PatternSource }>('./patterns/*.json', { eager: true }),
 ).map((m) => m.default);
 
-/** Catalog order, chosen by hand in order.json rather than derived from the
- *  publish date. Publication order put whole series back to back, so the grid
- *  read as three emoji, three coffee things, three spooky things; the hand
- *  order interleaves them and the first screen carries the range instead of one
- *  theme. Shared with scripts/add-pattern.mjs, which sorts index.json by the
- *  same list, so the page and the machine-readable catalog cannot disagree.
+/** Catalog order, read from order.json. That file is generated: edit
+ *  src/data/order-rules.json and run `node scripts/order-catalog.mjs`
+ *  (publish-pattern runs it on every publish). The rules make page 1 a
+ *  showcase of different kinds, then let the themes take turns, so no screen
+ *  reads as one series. The same order sorts index.json.
  *
  *  A slug missing from the list lands at the end by publish date instead of
- *  disappearing, so publishing a pattern and naming its position stay separate
- *  steps. A slug in the list with no pattern is a typo and fails the build. */
+ *  disappearing. A slug in the list with no pattern is a typo and fails the
+ *  build. */
 const rank = new Map(order.map((slug, i) => [slug, i]));
 
 const unknown = order.filter((slug) => !sources.some((s) => s.slug === slug));
