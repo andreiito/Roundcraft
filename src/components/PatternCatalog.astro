@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import OpenInApp from './OpenInApp.astro';
+import DeviceFrame from './DeviceFrame.astro';
 import { useTranslations, localizedPath, type Lang } from '../i18n/utils';
 import { playUrl } from '../data/site';
 import { patterns, activeTags, chartAlt, TAGS } from '../data/patterns';
@@ -32,6 +33,7 @@ const copy = {
     appTitle: 'The app behind the patterns',
     appPitch: 'Follow any chart stitch by stitch with the built-in tapestry counter, then time and price your finished piece.',
     appCta: 'See what RoundCraft does',
+    appAlt: 'RoundCraft on a phone: project counters with the row count',
   },
   es: {
     eyebrow: 'Patrones gratis',
@@ -54,6 +56,7 @@ const copy = {
     appTitle: 'La app detrás de los patrones',
     appPitch: 'Sigue cualquier chart punto por punto con el contador tapestry integrado, luego cronometra y cotiza tu pieza terminada.',
     appCta: 'Mira qué hace RoundCraft',
+    appAlt: 'RoundCraft en un teléfono: contadores de un proyecto con la vuelta actual',
   },
 }[lang];
 
@@ -166,13 +169,16 @@ const haystack = (slug: string) => {
     </div>
 
     <div class="app-card" data-reveal>
-      <div>
+      <div class="app-text">
         <h2>{copy.appTitle}</h2>
         <p class="lede">{copy.appPitch}</p>
+        <div class="app-actions">
+          <a class="btn btn-primary" href={playUrl('patterns_index')} target="_blank" rel="noopener" data-track="play_store">{tt('cta.googlePlay')}</a>
+          <a class="btn btn-ghost" href={localizedPath('/', lang)}>{copy.appCta}</a>
+        </div>
       </div>
-      <div class="app-actions">
-        <a class="btn btn-primary" href={playUrl('patterns_index')} target="_blank" rel="noopener" data-track="play_store">{tt('cta.googlePlay')}</a>
-        <a class="btn btn-ghost" href={localizedPath('/', lang)}>{copy.appCta}</a>
+      <div class="app-shot">
+        <DeviceFrame src={`${lang === 'es' ? '/img/screens/es' : '/img/screens'}/counters.webp`} alt={copy.appAlt} />
       </div>
     </div>
   </div>
@@ -294,15 +300,26 @@ const haystack = (slug: string) => {
   .empty-title { font-family: var(--font-display); font-size: var(--fs-lg); color: var(--ink); margin-bottom: 0.5rem; }
   .empty .btn { margin-top: 1.4rem; }
 
+  /* The phone rises out of the card's bottom edge and is cut by it, so the card
+     keeps the height of its text instead of growing to a whole phone. */
   .app-card {
     margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
-    display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
-    background: var(--bg-tint); border: 1px solid var(--line);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+    gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+    background: var(--bg-tint); border: 1px solid var(--line); overflow: hidden;
     border-radius: var(--r-lg); padding: clamp(1.6rem, 1rem + 2vw, 2.4rem);
+    padding-bottom: 0;
   }
-  .app-card > div:first-child { max-width: 46ch; }
+  .app-text { padding-bottom: clamp(1.6rem, 1rem + 2vw, 2.4rem); }
+  .app-text .lede { max-width: 46ch; }
   .app-card h2 { font-size: var(--fs-lg); margin-bottom: 0.6rem; }
-  .app-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+  .app-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.4rem; }
+  .app-shot { align-self: end; width: clamp(180px, 14vw + 60px, 240px); height: 300px; margin-right: clamp(0rem, 4vw - 1rem, 3rem); }
+  @media (max-width: 760px) {
+    .app-card { grid-template-columns: 1fr; padding-bottom: clamp(1.6rem, 1rem + 2vw, 2.4rem); }
+    .app-text { padding-bottom: 0; }
+    .app-shot { display: none; }
+  }
 </style>
 
 <script>
