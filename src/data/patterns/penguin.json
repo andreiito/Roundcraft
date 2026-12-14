@@ -1,0 +1,36 @@
+{
+  "slug": "penguin",
+  "name": "Penguin",
+  "width": 46,
+  "height": 52,
+  "colors": 4,
+  "publishedAt": "2026-12-14",
+  "tags": [
+    "tapestry",
+    "animals",
+    "beginner",
+    "decor"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet penguin pattern: a cute penguin wearing an orange scarf on icy blue, 4 colors, 46x52 stitches. Winter tapestry chart, PDF in EN and ES.",
+      "about": "A cute penguin with a white belly and face, a little orange beak and feet, and a cozy orange scarf with one end hanging down, on an icy pale blue background. Four colors in single crochet, worked flat with no shaping; rows average four and a half color changes and never more than eight, so it suits a first tapestry project. Finishes about 29 by 32 cm (11.5 by 12.5 in): make it a winter cushion, a penguin tote bag panel, a nursery wall hanging or a Christmas gift for a penguin lover.",
+      "bullets": [
+        "Four-color symbol chart with the face, beak and scarf placed stitch by stitch",
+        "Row-by-row written instructions naming each color run and its RS/WS side",
+        "Yarn legend counting the stitches of blue, black, white and orange",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis de pingüino: pingüino tierno con bufanda naranja sobre azul hielo, 4 colores, 46x52 puntos. Chart tapestry de invierno.",
+      "about": "Un pingüino tierno con panza y cara blancas, piquito y patas naranjas y una bufanda naranja con una punta colgando, sobre un fondo azul hielo. Cuatro colores en punto bajo, en plano y sin aumentos; las vueltas llevan unos cuatro cambios de color en promedio y nunca más de ocho, buen primer proyecto de ganchillo tapestry. Queda en unos 29 por 32 cm: hazlo cojín de invierno, frente de una tote bag, cuadro para el cuarto del bebé o un regalo navideño para quien ama los pingüinos.",
+      "bullets": [
+        "Chart de símbolos a cuatro colores con cara, pico y bufanda punto por punto",
+        "Instrucciones vuelta a vuelta con cada tramo de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos de azul, negro, blanco y naranja",
+        "PDF imprimible, tamaño carta"
+      ]
+    }
+  }
+}

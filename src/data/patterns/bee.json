@@ -1,0 +1,36 @@
+{
+  "slug": "bee",
+  "name": "Bumblebee",
+  "width": 44,
+  "height": 50,
+  "colors": 4,
+  "publishedAt": "2026-12-14",
+  "tags": [
+    "tapestry",
+    "animals",
+    "nature",
+    "beginner"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet bee pattern: a cute cartoon bumblebee with round wings on sky blue, 4 colors, 44x50 stitches. Easy tapestry chart, PDF in EN and ES.",
+      "about": "A cute cartoon bumblebee with a round black head, curled antennae, rounded white wings and a striped yellow and black body with a tiny stinger, flying on a sky blue background. Four colors in single crochet, worked flat with no shaping; rows average just three color changes and never more than eight, so it is an easy way to start with tapestry. Finishes about 28 by 31 cm (11 by 12.5 in): make it a bee cushion, a spring tote bag panel, a garden themed wall hanging or a gift for someone who keeps bees.",
+      "bullets": [
+        "Four-color chart with the wings, stripes and antennae stitch by stitch",
+        "Written instructions for every row, with color runs and the RS/WS side",
+        "Yarn legend with the stitch total for blue, black, yellow and white",
+        "PDF ready to print, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis de abeja: abejita tierna de caricatura con alas redondas sobre azul cielo, 4 colores, 44x50 puntos. Chart tapestry fácil.",
+      "about": "Una abejita tierna de caricatura con cabeza negra redonda, antenas rizadas, alas blancas redondeadas y cuerpo a rayas amarillas y negras con un aguijón chiquito, volando sobre un fondo azul cielo. Cuatro colores en punto bajo, en plano y sin aumentos; las vueltas llevan apenas tres cambios de color en promedio y nunca más de ocho, así que es muy accesible para empezar con el tejido a gancho tapestry. Queda en unos 28 por 31 cm: hazla cojín, frente de una tote bag de primavera, cuadro de ganchillo para el jardín o un regalo para quien cuida abejas.",
+      "bullets": [
+        "Chart a cuatro colores con alas, rayas y antenas punto por punto",
+        "Instrucciones escritas de cada vuelta, con tramos de color y lado RS/WS",
+        "Leyenda de hilos con el total de puntos de azul, negro, amarillo y blanco",
+        "PDF listo para imprimir, tamaño carta"
+      ]
+    }
+  }
+}

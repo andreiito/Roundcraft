@@ -627,6 +627,39 @@
       "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/sleepy-cat.rcpattern",
       "sha256": "900997f152b4c8c5ebb0afdf0ba2b2679a0aa534f469fb794639c4c43f51f6e2",
       "page": "https://andreiito.github.io/Roundcraft/patterns/sleepy-cat.html"
+    },
+    {
+      "slug": "penguin",
+      "name": "Penguin",
+      "width": 46,
+      "height": 52,
+      "colors": 4,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/penguin-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/penguin.rcpattern",
+      "sha256": "0f7ca64c5fa2dc6e23dbfb45bef0c97ab475a409536d73aa2a1601ad73060772",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/penguin.html"
+    },
+    {
+      "slug": "bee",
+      "name": "Bumblebee",
+      "width": 44,
+      "height": 50,
+      "colors": 4,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/bee-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/bee.rcpattern",
+      "sha256": "8a465628ada73fc2f41560e5740351ab1a1d335b331f2947af7e9604ed465def",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/bee.html"
+    },
+    {
+      "slug": "peeking-cat",
+      "name": "Peeking Cat",
+      "width": 62,
+      "height": 37,
+      "colors": 3,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/peeking-cat-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/peeking-cat.rcpattern",
+      "sha256": "5193a27184316c47bb702353f1c282d317463946b23ca0e6a9a9b55ff48114b2",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/peeking-cat.html"
     }
   ]
 }

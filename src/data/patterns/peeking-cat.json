@@ -1,0 +1,36 @@
+{
+  "slug": "peeking-cat",
+  "name": "Peeking Cat",
+  "width": 62,
+  "height": 37,
+  "colors": 3,
+  "publishedAt": "2026-12-14",
+  "tags": [
+    "tapestry",
+    "animals",
+    "beginner",
+    "decor"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet peeking cat pattern: a happy black cat with blush cheeks peeking over a pink ledge, 3 colors, 62x37 stitches. Tapestry chart and PDF.",
+      "about": "A happy black cat peeking over a pink ledge, with closed smiling eyes, pink blush cheeks, small pink ears and nose, and two paws hooked over the edge. Three colors in single crochet, worked flat with no shaping; rows average four color changes and never more than ten. The wide format finishes about 39 by 23 cm (15.5 by 9 in), so it fits a pillow front, the top of a tote bag, a shelf or window banner, or a gift for someone with a black cat at home.",
+      "bullets": [
+        "Three-color symbol chart with the face, ears and paws stitch by stitch",
+        "Row-by-row written instructions with each color run and RS/WS side",
+        "Yarn legend with the stitch count for cream, black and pink",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis de gatito asomándose: gato negro feliz con chapitas sobre una repisa rosa, 3 colores, 62x37 puntos. Chart tapestry y PDF.",
+      "about": "Un gato negro feliz asomándose por encima de una repisa rosa, con ojitos cerrados sonrientes, chapitas rosas, orejas y nariz rosas y dos patitas colgando del borde. Tres colores en punto bajo, en plano y sin aumentos; las vueltas llevan unos cuatro cambios de color en promedio y nunca más de diez. Su formato apaisado queda en unos 39 por 23 cm: ideal para el frente de un cojín, la parte de arriba de una tote bag, un banderín de repisa o ventana, o un regalo de ganchillo para quien tiene un gato negro en casa.",
+      "bullets": [
+        "Chart de símbolos a tres colores con cara, orejas y patitas punto por punto",
+        "Instrucciones vuelta a vuelta con cada tramo de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos de crema, negro y rosa",
+        "PDF imprimible, tamaño carta"
+      ]
+    }
+  }
+}
