@@ -341,24 +341,23 @@ const haystack = (slug: string) => {
   .empty-title { font-family: var(--font-display); font-size: var(--fs-lg); color: var(--ink); margin-bottom: 0.5rem; }
   .empty .btn { margin-top: 1.4rem; }
 
-  /* The phone rises out of the card's bottom edge and is cut by it, so the card
-     keeps the height of its text instead of growing to a whole phone. */
+  /* The whole phone is shown, standing on the card's bottom padding and
+     rising out of its top edge. Cutting it at the bottom left half a counter
+     showing and looked broken. The extra top margin is the part that rises. */
   .app-card {
-    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    --rise: 150px;
+    margin-top: calc(clamp(2.5rem, 1.5rem + 3vw, 4rem) + var(--rise));
     display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
     gap: clamp(1.5rem, 1rem + 3vw, 4rem);
-    background: var(--bg-tint); border: 1px solid var(--line); overflow: hidden;
+    background: var(--bg-tint); border: 1px solid var(--line);
     border-radius: var(--r-lg); padding: clamp(1.6rem, 1rem + 2vw, 2.4rem);
-    padding-bottom: 0;
   }
-  .app-text { padding-bottom: clamp(1.6rem, 1rem + 2vw, 2.4rem); }
-  .app-text .lede { max-width: 46ch; }
   .app-card h2 { font-size: var(--fs-lg); margin-bottom: 0.6rem; }
+  .app-text .lede { max-width: 46ch; }
   .app-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.4rem; }
-  .app-shot { align-self: end; width: clamp(180px, 14vw + 60px, 240px); height: 300px; margin-right: clamp(0rem, 4vw - 1rem, 3rem); }
+  .app-shot { align-self: end; width: 200px; margin-top: calc(-1 * var(--rise) - clamp(1.6rem, 1rem + 2vw, 2.4rem)); margin-right: clamp(0rem, 4vw - 1rem, 3rem); }
   @media (max-width: 760px) {
-    .app-card { grid-template-columns: 1fr; padding-bottom: clamp(1.6rem, 1rem + 2vw, 2.4rem); }
-    .app-text { padding-bottom: 0; }
+    .app-card { grid-template-columns: 1fr; margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem); }
     .app-shot { display: none; }
   }
 </style>
