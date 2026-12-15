@@ -32,7 +32,7 @@
   "seasons": [
     { "name": "christmas", "match": { "series": ["christmas"] }, "months": [11, 12], "offSeason": "last" },
     { "name": "spooky", "match": { "series": ["spooky"] }, "months": [9, 10], "offSeason": "last" },
-    { "name": "valentine", "match": { "slugs": ["swan-heart"] }, "months": [1, 2], "offSeason": "normal" }
+    { "name": "valentine", "match": { "slugs": ["swan-heart", "love-letter"] }, "months": [1, 2], "offSeason": "normal" }
   ],
   "buckets": [
     { "name": "cats", "match": { "slugIncludes": "cat" } },

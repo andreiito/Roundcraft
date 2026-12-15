@@ -1,0 +1,36 @@
+{
+  "slug": "love-letter",
+  "name": "Love Letter",
+  "width": 50,
+  "height": 43,
+  "colors": 3,
+  "publishedAt": "2026-12-15",
+  "tags": [
+    "tapestry",
+    "holiday",
+    "beginner",
+    "decor"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet love letter pattern: an envelope sealed with a red heart on pink, 3 colors, 50x43 stitches. Valentine's Day tapestry chart, PDF in EN and ES.",
+      "about": "A cream envelope with its flap lines meeting at a red heart seal, and two small red hearts floating above, on a soft pink background. Three colors in single crochet, worked flat with no shaping; rows average about four color changes and never more than eight, so it is a friendly first tapestry project. Finishes about 31 by 27 cm (12.5 by 10.5 in): make it a Valentine's Day cushion, a love letter tote bag panel, a small wall hanging or a handmade gift for an anniversary or a wedding. The hearts make it easy to give any time of year.",
+      "bullets": [
+        "Three-color symbol chart with the envelope, flap lines and hearts stitch by stitch",
+        "Written row-by-row instructions with every color run and its RS/WS side",
+        "Yarn legend with stitch counts for pink, cream and red",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis carta de amor: sobre cerrado con un corazón rojo sobre rosa, 3 colores, 50x43 puntos. Chart tapestry de San Valentín, PDF.",
+      "about": "Un sobre color crema con las líneas de la solapa que se juntan en un sello de corazón rojo, y dos corazoncitos rojos flotando arriba, sobre un fondo rosa suave. Tres colores en punto bajo, en plano y sin aumentos; las vueltas llevan unos cuatro cambios de color en promedio y nunca más de ocho, buen primer proyecto de ganchillo tapestry. Queda en unos 31 por 27 cm: hazlo cojín para San Valentín, panel para una tote bag, cuadrito de pared o regalo tejido a gancho para un aniversario o una boda.",
+      "bullets": [
+        "Chart de símbolos a tres colores con sobre, solapa y corazones punto por punto",
+        "Instrucciones escritas vuelta a vuelta con cada tramo de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos de rosa, crema y rojo",
+        "PDF imprimible, tamaño carta"
+      ]
+    }
+  }
+}

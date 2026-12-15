@@ -1,0 +1,36 @@
+{
+  "slug": "bunny",
+  "name": "Bunny",
+  "width": 50,
+  "height": 56,
+  "colors": 2,
+  "publishedAt": "2026-12-15",
+  "tags": [
+    "tapestry",
+    "animals",
+    "beginner",
+    "nature"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet bunny pattern: a white rabbit silhouette sitting in profile on sage green, 2 colors, 50x56 stitches. Easy tapestry chart, PDF in EN and ES.",
+      "about": "A white bunny sitting in profile, with two long ears tilted back, a round tail and a small eye, as a clean silhouette on a soft sage green background. Just two colors in single crochet, worked flat with no shaping; rows average about two color changes and never more than four, which makes it a gentle way into tapestry crochet. Finishes about 31 by 35 cm (12.5 by 14 in): make it a spring or Easter cushion, a bunny tote bag panel, a nursery wall hanging or a gift for a rabbit lover. Bunnies and rabbits both fit, so it works all year.",
+      "bullets": [
+        "Two-color symbol chart of the whole silhouette, ears and tail included",
+        "Row-by-row written instructions naming each color run and its RS/WS side",
+        "Yarn legend counting the stitches of sage and white",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis de conejo: silueta de conejito blanco sentado de perfil sobre verde salvia, 2 colores, 50x56 puntos. Chart tapestry fácil, PDF.",
+      "about": "Un conejito blanco sentado de perfil, con dos orejas largas inclinadas hacia atrás, colita redonda y un ojito, como silueta limpia sobre un fondo verde salvia. Solo dos colores en punto bajo, en plano y sin aumentos; cada vuelta cambia de hilo unas dos veces y como máximo cuatro, así que es una forma tranquila de empezar con el crochet tapestry. Mide unos 31 por 35 cm al terminar: sirve como cojín de primavera o de Pascua, panel de ganchillo para una bolsa, decoración infantil o detalle tejido para alguien a quien le encantan los conejos.",
+      "bullets": [
+        "Chart de símbolos a dos colores con toda la silueta, orejas y colita incluidas",
+        "Instrucciones vuelta a vuelta con cada tramo de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos de verde salvia y blanco",
+        "PDF imprimible, tamaño carta"
+      ]
+    }
+  }
+}

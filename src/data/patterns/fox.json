@@ -1,0 +1,36 @@
+{
+  "slug": "fox",
+  "name": "Fox",
+  "width": 48,
+  "height": 42,
+  "colors": 3,
+  "publishedAt": "2026-12-15",
+  "tags": [
+    "tapestry",
+    "animals",
+    "beginner",
+    "decor"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet fox pattern: a front-facing fox face with tall ears and a cream ruff on charcoal, 3 colors, 48x42 stitches. Tapestry chart, PDF in EN and ES.",
+      "about": "A fox face seen from the front: tall orange ears, cream cheeks flaring out into a ruff, and an orange stripe running down to a small dark nose, all on a charcoal background that also forms the eyes and inner ears. Three colors in single crochet, worked flat with no shaping; rows average under four color changes and never more than eight, so it works as a first tapestry project. Finishes about 30 by 26 cm (12 by 10.5 in): make it a cushion front, a fox tote bag panel, a cabin-style wall hanging or a gift for someone who loves foxes and woodland animals.",
+      "bullets": [
+        "Three-color symbol chart with the ears, ruff and nose placed stitch by stitch",
+        "Written row-by-row instructions listing every color run and its RS/WS side",
+        "Yarn legend with stitch counts for charcoal, orange and cream",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis de zorro: cara de zorro de frente con orejas altas y melena crema sobre carbón, 3 colores, 48x42 puntos. Chart tapestry, PDF.",
+      "about": "Una cara de zorro de frente: orejas altas naranjas, mejillas crema que se abren en una melena y una franja naranja que baja hasta una naricita oscura, todo sobre fondo carbón, que también forma los ojos y el interior de las orejas. Tres colores en punto bajo, en plano y sin aumentos; las vueltas llevan menos de cuatro cambios de color en promedio y nunca más de ocho, así que sirve como primer proyecto de ganchillo tapestry. Queda en unos 30 por 26 cm: tejido a gancho, sirve de frente de cojín, panel para una tote bag, cuadro de estilo cabaña o regalo para quien ama los zorros y los animales del bosque.",
+      "bullets": [
+        "Chart de símbolos a tres colores con orejas, melena y nariz punto por punto",
+        "Instrucciones escritas vuelta a vuelta con cada tramo de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos de carbón, naranja y crema",
+        "PDF imprimible, tamaño carta"
+      ]
+    }
+  }
+}
