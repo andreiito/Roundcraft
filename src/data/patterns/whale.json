@@ -1,0 +1,36 @@
+{
+  "slug": "whale",
+  "name": "Whale",
+  "width": 57,
+  "height": 41,
+  "colors": 3,
+  "publishedAt": "2026-12-16",
+  "tags": [
+    "tapestry",
+    "animals",
+    "beginner",
+    "decor"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet whale pattern: a round cartoon whale with a spout and pale belly on navy, 3 colors, 57x41 stitches. Tapestry chart, PDF in EN and ES.",
+      "about": "A cute cartoon whale: a big round blue body, a pale belly whose top edge makes the smile, a tail that lifts at the back with its flukes tipped up, and a spout floating above the head. The navy background also forms the eye. Three colors in single crochet, worked flat with no shaping, with about three color changes per row and never more than six, so it is a relaxed first whale or ocean project. Finishes about 36 by 26 cm (14 by 10 in): make it a nursery wall hanging, a beach tote panel, a cushion front for a kid's room or a baby shower gift.",
+      "bullets": [
+        "Three-color symbol chart with the spout, flukes and belly mapped stitch by stitch",
+        "Written row-by-row instructions with every color run and its RS/WS side",
+        "Yarn legend with stitch counts for navy, blue and pale blue",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis de ballena: ballena tierna de dibujo animado con chorro y panza clara sobre azul marino, 3 colores, 57x41 puntos. Chart tapestry.",
+      "about": "Una ballena de dibujo animado: cuerpo azul grande y redondo, una panza clara cuyo borde de arriba hace de sonrisa, la cola que se levanta atrás con las aletas hacia arriba y un chorro de agua que flota sobre la cabeza. El fondo azul marino forma también el ojo. Tres colores en punto bajo, en plano y sin aumentos, con unos tres cambios de color por vuelta y nunca más de seis: un proyecto tranquilo de ganchillo con tema de mar. Queda en unos 36 por 26 cm: sirve de cuadro para el cuarto del bebé, panel de bolso de playa, frente de cojín para una habitación infantil o regalo de baby shower tejido a gancho.",
+      "bullets": [
+        "Chart de símbolos a tres colores con chorro, cola y panza punto por punto",
+        "Instrucciones escritas vuelta a vuelta con cada tramo de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos de azul marino, azul y celeste",
+        "PDF imprimible, tamaño carta"
+      ]
+    }
+  }
+}

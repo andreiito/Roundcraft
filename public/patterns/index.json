@@ -46,15 +46,15 @@
       "page": "https://andreiito.github.io/Roundcraft/patterns/sunflower.html"
     },
     {
-      "slug": "bunny",
-      "name": "Bunny",
+      "slug": "snowman",
+      "name": "Snowman",
       "width": 50,
-      "height": 56,
-      "colors": 2,
-      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/bunny-tapestry-crochet-pattern.png",
-      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/bunny.rcpattern",
-      "sha256": "d98d568f3d8fa4ff224c9de2ecf9d5a0bc106824bf8ef8492ca2e906e8f0aee9",
-      "page": "https://andreiito.github.io/Roundcraft/patterns/bunny.html"
+      "height": 60,
+      "colors": 4,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/snowman-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/snowman.rcpattern",
+      "sha256": "c99881ed0c7111bc56c7c12158aa00fb6556afa7b389cf661aaf051e91a3d4cf",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/snowman.html"
     },
     {
       "slug": "yin-yang-cat-paws",
@@ -90,15 +90,15 @@
       "page": "https://andreiito.github.io/Roundcraft/patterns/abducted-cow.html"
     },
     {
-      "slug": "fox",
-      "name": "Fox",
-      "width": 48,
-      "height": 42,
+      "slug": "whale",
+      "name": "Whale",
+      "width": 57,
+      "height": 41,
       "colors": 3,
-      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/fox-tapestry-crochet-pattern.png",
-      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/fox.rcpattern",
-      "sha256": "b1c72c08318487e248d616c12437929d97972a4ceb3843719edc72f1e6bffe9d",
-      "page": "https://andreiito.github.io/Roundcraft/patterns/fox.html"
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/whale-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/whale.rcpattern",
+      "sha256": "f3f685f2e148aba5232b03aacc18512d18e26f00c55ca1906662113bbb1fdb58",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/whale.html"
     },
     {
       "slug": "strawberry",
@@ -156,15 +156,15 @@
       "page": "https://andreiito.github.io/Roundcraft/patterns/love-letter.html"
     },
     {
-      "slug": "bee",
-      "name": "Bumblebee",
-      "width": 44,
-      "height": 50,
-      "colors": 4,
-      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/bee-tapestry-crochet-pattern.png",
-      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/bee.rcpattern",
-      "sha256": "8a465628ada73fc2f41560e5740351ab1a1d335b331f2947af7e9604ed465def",
-      "page": "https://andreiito.github.io/Roundcraft/patterns/bee.html"
+      "slug": "bunny",
+      "name": "Bunny",
+      "width": 50,
+      "height": 56,
+      "colors": 2,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/bunny-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/bunny.rcpattern",
+      "sha256": "d98d568f3d8fa4ff224c9de2ecf9d5a0bc106824bf8ef8492ca2e906e8f0aee9",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/bunny.html"
     },
     {
       "slug": "monstera",
@@ -222,15 +222,15 @@
       "page": "https://andreiito.github.io/Roundcraft/patterns/rainbow.html"
     },
     {
-      "slug": "penguin",
-      "name": "Penguin",
-      "width": 46,
-      "height": 52,
-      "colors": 4,
-      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/penguin-tapestry-crochet-pattern.png",
-      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/penguin.rcpattern",
-      "sha256": "0f7ca64c5fa2dc6e23dbfb45bef0c97ab475a409536d73aa2a1601ad73060772",
-      "page": "https://andreiito.github.io/Roundcraft/patterns/penguin.html"
+      "slug": "fox",
+      "name": "Fox",
+      "width": 48,
+      "height": 42,
+      "colors": 3,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/fox-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/fox.rcpattern",
+      "sha256": "b1c72c08318487e248d616c12437929d97972a4ceb3843719edc72f1e6bffe9d",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/fox.html"
     },
     {
       "slug": "mountain-sunset",
@@ -288,15 +288,15 @@
       "page": "https://andreiito.github.io/Roundcraft/patterns/azulejo.html"
     },
     {
-      "slug": "axolotl",
-      "name": "Axolotl",
-      "width": 60,
-      "height": 36,
-      "colors": 3,
-      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/axolotl-tapestry-crochet-pattern.png",
-      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/axolotl.rcpattern",
-      "sha256": "2dfc6d089c82d382001a491f92ac1dd8f2590a1499f28ebae0b9e435b333553c",
-      "page": "https://andreiito.github.io/Roundcraft/patterns/axolotl.html"
+      "slug": "bee",
+      "name": "Bumblebee",
+      "width": 44,
+      "height": 50,
+      "colors": 4,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/bee-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/bee.rcpattern",
+      "sha256": "8a465628ada73fc2f41560e5740351ab1a1d335b331f2947af7e9604ed465def",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/bee.html"
     },
     {
       "slug": "hongo",
@@ -343,15 +343,15 @@
       "page": "https://andreiito.github.io/Roundcraft/patterns/emoji-ily.html"
     },
     {
-      "slug": "capybara-mandarin",
-      "name": "Capybara With a Mandarin",
-      "width": 53,
-      "height": 43,
-      "colors": 3,
-      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/capybara-mandarin-tapestry-crochet-pattern.png",
-      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/capybara-mandarin.rcpattern",
-      "sha256": "beaa445755b2bc769b0fe27da919e015d36a564175e153e953d71d2c3965044c",
-      "page": "https://andreiito.github.io/Roundcraft/patterns/capybara-mandarin.html"
+      "slug": "penguin",
+      "name": "Penguin",
+      "width": 46,
+      "height": 52,
+      "colors": 4,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/penguin-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/penguin.rcpattern",
+      "sha256": "0f7ca64c5fa2dc6e23dbfb45bef0c97ab475a409536d73aa2a1601ad73060772",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/penguin.html"
     },
     {
       "slug": "scene-midnight-forest",
@@ -398,15 +398,15 @@
       "page": "https://andreiito.github.io/Roundcraft/patterns/tribar.html"
     },
     {
-      "slug": "rat-with-a-knife",
-      "name": "Rat With a Knife",
-      "width": 49,
-      "height": 48,
-      "colors": 2,
-      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/rat-with-a-knife-tapestry-crochet-pattern.png",
-      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/rat-with-a-knife.rcpattern",
-      "sha256": "cedd783cc7ae228e63df78bbd79afd76113d987be4a9d8dcb47a53b15c5dfe29",
-      "page": "https://andreiito.github.io/Roundcraft/patterns/rat-with-a-knife.html"
+      "slug": "axolotl",
+      "name": "Axolotl",
+      "width": 60,
+      "height": 36,
+      "colors": 3,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/axolotl-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/axolotl.rcpattern",
+      "sha256": "2dfc6d089c82d382001a491f92ac1dd8f2590a1499f28ebae0b9e435b333553c",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/axolotl.html"
     },
     {
       "slug": "scene-saguaro-dusk",
@@ -453,15 +453,15 @@
       "page": "https://andreiito.github.io/Roundcraft/patterns/cafe-cup.html"
     },
     {
-      "slug": "snail",
-      "name": "Snail",
+      "slug": "capybara-mandarin",
+      "name": "Capybara With a Mandarin",
       "width": 53,
-      "height": 32,
+      "height": 43,
       "colors": 3,
-      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/snail-tapestry-crochet-pattern.png",
-      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/snail.rcpattern",
-      "sha256": "319baef25ea9b65cb9b081d03e5abc0bc7287283961c6a5a15c4261f52d462a2",
-      "page": "https://andreiito.github.io/Roundcraft/patterns/snail.html"
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/capybara-mandarin-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/capybara-mandarin.rcpattern",
+      "sha256": "beaa445755b2bc769b0fe27da919e015d36a564175e153e953d71d2c3965044c",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/capybara-mandarin.html"
     },
     {
       "slug": "grey-cat",
@@ -497,15 +497,15 @@
       "page": "https://andreiito.github.io/Roundcraft/patterns/cafe-moka.html"
     },
     {
-      "slug": "swan-heart",
-      "name": "Swan Heart",
-      "width": 52,
-      "height": 42,
+      "slug": "rat-with-a-knife",
+      "name": "Rat With a Knife",
+      "width": 49,
+      "height": 48,
       "colors": 2,
-      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/swan-heart-tapestry-crochet-pattern.png",
-      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/swan-heart.rcpattern",
-      "sha256": "e1255b78ffc89a00a82a606c722369899a90bdafebb1c1c446d4e9cb1a9334a4",
-      "page": "https://andreiito.github.io/Roundcraft/patterns/swan-heart.html"
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/rat-with-a-knife-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/rat-with-a-knife.rcpattern",
+      "sha256": "cedd783cc7ae228e63df78bbd79afd76113d987be4a9d8dcb47a53b15c5dfe29",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/rat-with-a-knife.html"
     },
     {
       "slug": "open-sign",
@@ -530,15 +530,15 @@
       "page": "https://andreiito.github.io/Roundcraft/patterns/emoji-kiss.html"
     },
     {
-      "slug": "raccoon-with-a-knife",
-      "name": "Raccoon With a Knife",
-      "width": 59,
-      "height": 46,
+      "slug": "snail",
+      "name": "Snail",
+      "width": 53,
+      "height": 32,
       "colors": 3,
-      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/raccoon-with-a-knife-tapestry-crochet-pattern.png",
-      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/raccoon-with-a-knife.rcpattern",
-      "sha256": "3f2d55c7c92250b836ed254f18b9f160b1b35395ce146852f68cefbe89de0510",
-      "page": "https://andreiito.github.io/Roundcraft/patterns/raccoon-with-a-knife.html"
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/snail-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/snail.rcpattern",
+      "sha256": "319baef25ea9b65cb9b081d03e5abc0bc7287283961c6a5a15c4261f52d462a2",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/snail.html"
     },
     {
       "slug": "exit-sign",
@@ -563,15 +563,15 @@
       "page": "https://andreiito.github.io/Roundcraft/patterns/emoji-middle-finger.html"
     },
     {
-      "slug": "wolf",
-      "name": "Wolf",
-      "width": 23,
-      "height": 23,
-      "colors": 4,
-      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/wolf-tapestry-crochet-pattern.png",
-      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/wolf.rcpattern",
-      "sha256": "93fb14f46050d5e307b1dcdfebb21952afbb57ecb18e7a03a1d9500fcecfab3d",
-      "page": "https://andreiito.github.io/Roundcraft/patterns/wolf.html"
+      "slug": "swan-heart",
+      "name": "Swan Heart",
+      "width": 52,
+      "height": 42,
+      "colors": 2,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/swan-heart-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/swan-heart.rcpattern",
+      "sha256": "e1255b78ffc89a00a82a606c722369899a90bdafebb1c1c446d4e9cb1a9334a4",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/swan-heart.html"
     },
     {
       "slug": "hazard-sign",
@@ -596,15 +596,15 @@
       "page": "https://andreiito.github.io/Roundcraft/patterns/ancient-eye.html"
     },
     {
-      "slug": "ant",
-      "name": "Ant",
-      "width": 23,
-      "height": 27,
-      "colors": 2,
-      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/ant-tapestry-crochet-pattern.png",
-      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/ant.rcpattern",
-      "sha256": "9eb0e0a893e16fed7f7085ec7d411be3d053116dd32a7841b3cbef50f8538db4",
-      "page": "https://andreiito.github.io/Roundcraft/patterns/ant.html"
+      "slug": "raccoon-with-a-knife",
+      "name": "Raccoon With a Knife",
+      "width": 59,
+      "height": 46,
+      "colors": 3,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/raccoon-with-a-knife-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/raccoon-with-a-knife.rcpattern",
+      "sha256": "3f2d55c7c92250b836ed254f18b9f160b1b35395ce146852f68cefbe89de0510",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/raccoon-with-a-knife.html"
     },
     {
       "slug": "emoji-cd",
@@ -618,15 +618,15 @@
       "page": "https://andreiito.github.io/Roundcraft/patterns/emoji-cd.html"
     },
     {
-      "slug": "frog",
-      "name": "Frog",
-      "width": 43,
-      "height": 41,
+      "slug": "wolf",
+      "name": "Wolf",
+      "width": 23,
+      "height": 23,
       "colors": 4,
-      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/frog-tapestry-crochet-pattern.png",
-      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/frog.rcpattern",
-      "sha256": "f74e241e8e21eb5d0063eea45df6aaeb46ef0eae6bb5d95d16ac51565298897b",
-      "page": "https://andreiito.github.io/Roundcraft/patterns/frog.html"
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/wolf-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/wolf.rcpattern",
+      "sha256": "93fb14f46050d5e307b1dcdfebb21952afbb57ecb18e7a03a1d9500fcecfab3d",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/wolf.html"
     },
     {
       "slug": "emoji-fire",
@@ -640,15 +640,15 @@
       "page": "https://andreiito.github.io/Roundcraft/patterns/emoji-fire.html"
     },
     {
-      "slug": "paper-boat",
-      "name": "Paper Boat",
-      "width": 35,
-      "height": 46,
-      "colors": 4,
-      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/paper-boat-tapestry-crochet-pattern.png",
-      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/paper-boat.rcpattern",
-      "sha256": "cb350a9edbbd0b69653387b54be792000f4d87f695979471c619094b5f1e587d",
-      "page": "https://andreiito.github.io/Roundcraft/patterns/paper-boat.html"
+      "slug": "ant",
+      "name": "Ant",
+      "width": 23,
+      "height": 27,
+      "colors": 2,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/ant-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/ant.rcpattern",
+      "sha256": "9eb0e0a893e16fed7f7085ec7d411be3d053116dd32a7841b3cbef50f8538db4",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/ant.html"
     },
     {
       "slug": "emoji-floppy",
@@ -660,6 +660,28 @@
       "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/emoji-floppy.rcpattern",
       "sha256": "6812fd47bc9a3df341cafe76edf0d15ce8c8b5af97db8bf7fa5e6fd58493a678",
       "page": "https://andreiito.github.io/Roundcraft/patterns/emoji-floppy.html"
+    },
+    {
+      "slug": "frog",
+      "name": "Frog",
+      "width": 43,
+      "height": 41,
+      "colors": 4,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/frog-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/frog.rcpattern",
+      "sha256": "f74e241e8e21eb5d0063eea45df6aaeb46ef0eae6bb5d95d16ac51565298897b",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/frog.html"
+    },
+    {
+      "slug": "paper-boat",
+      "name": "Paper Boat",
+      "width": 35,
+      "height": 46,
+      "colors": 4,
+      "preview": "https://andreiito.github.io/Roundcraft/patterns/assets/paper-boat-tapestry-crochet-pattern.png",
+      "rcpattern": "https://andreiito.github.io/Roundcraft/patterns/assets/paper-boat.rcpattern",
+      "sha256": "cb350a9edbbd0b69653387b54be792000f4d87f695979471c619094b5f1e587d",
+      "page": "https://andreiito.github.io/Roundcraft/patterns/paper-boat.html"
     },
     {
       "slug": "spooky-sugar-skull",

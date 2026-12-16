@@ -1,0 +1,36 @@
+{
+  "slug": "snowman",
+  "name": "Snowman",
+  "width": 50,
+  "height": 60,
+  "colors": 4,
+  "publishedAt": "2026-12-16",
+  "tags": [
+    "tapestry",
+    "holiday",
+    "decor",
+    "intermediate"
+  ],
+  "locales": {
+    "en": {
+      "seoDesc": "Free crochet snowman pattern: a smiling snowman with top hat, red scarf and falling snow on sky blue, 4 colors, 50x60 stitches. Christmas tapestry chart.",
+      "about": "A smiling snowman in the snow: a black top hat, coal eyes and buttons, a red scarf with one end hanging down, a little red nose and twig arms raised on both sides, with snowflakes falling around him on a sky blue background. Four colors in single crochet, worked flat with no shaping; rows average four and a half color changes, so it suits someone with a tapestry project or two behind them. Finishes about 31 by 38 cm (12.5 by 15 in): make it a Christmas wall hanging, a holiday pillow front, a winter tote panel or a handmade gift to open in December.",
+      "bullets": [
+        "Four-color symbol chart with the hat, scarf, buttons and snowflakes placed stitch by stitch",
+        "Written row-by-row instructions listing each color run and its RS/WS side",
+        "Yarn legend with stitch counts for sky blue, white, charcoal and red",
+        "Printable PDF, US Letter"
+      ]
+    },
+    "es": {
+      "seoDesc": "Patrón de crochet gratis de muñeco de nieve: con sombrero de copa, bufanda roja y copos sobre celeste, 4 colores, 50x60 puntos. Chart tapestry navideño.",
+      "about": "Un muñeco de nieve sonriente: sombrero de copa negro, ojos y botones de carbón, bufanda roja con una punta colgando, naricita roja y brazos de rama levantados a los lados, con copos de nieve cayendo alrededor sobre un fondo celeste. Cuatro colores en punto bajo, en plano y sin aumentos; las vueltas llevan cuatro cambios y medio de color en promedio, así que conviene haber tejido antes uno o dos proyectos de crochet tapestry. Queda en unos 31 por 38 cm: sirve de adorno de pared para Navidad, frente de cojín navideño, panel de bolso de ganchillo o regalo hecho a mano para abrir en diciembre.",
+      "bullets": [
+        "Chart de símbolos a cuatro colores con sombrero, bufanda, botones y copos punto por punto",
+        "Instrucciones escritas vuelta a vuelta con cada tramo de color y su lado RS/WS",
+        "Leyenda de hilos con los puntos de celeste, blanco, carbón y rojo",
+        "PDF imprimible, tamaño carta"
+      ]
+    }
+  }
+}
