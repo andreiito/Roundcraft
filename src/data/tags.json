@@ -3,13 +3,25 @@
     "en": "Tapestry",
     "es": "Tapestry"
   },
+  "stitch-chart": {
+    "en": "Stitch chart",
+    "es": "Diagrama"
+  },
   "amigurumi": {
     "en": "Amigurumi",
     "es": "Amigurumi"
   },
+  "coasters": {
+    "en": "Coasters",
+    "es": "Posavasos"
+  },
   "animals": {
     "en": "Animals",
     "es": "Animales"
+  },
+  "anime-games": {
+    "en": "Anime & games",
+    "es": "Anime y videojuegos"
   },
   "space": {
     "en": "Space",

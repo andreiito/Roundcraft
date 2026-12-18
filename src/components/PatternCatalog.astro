@@ -16,7 +16,10 @@ const tt = useTranslations(lang);
 const rounds = [...roundsPatterns].sort((a, b) => b.site.publishedAt.localeCompare(a.site.publishedAt));
 const total = patterns.length + rounds.length;
 const usedTags = new Set<string>([...patterns.flatMap((p) => p.tags), ...rounds.flatMap((r) => r.tags)]);
-const tags = (Object.keys(TAGS) as TagId[]).filter((id) => usedTags.has(id));
+/** Tags kept for "more like this" but too vague to browse by: no chip, no pill. */
+const UNLISTED = new Set<string>(['geometric']);
+const listed = (id: string) => !UNLISTED.has(id);
+const tags = (Object.keys(TAGS) as TagId[]).filter((id) => usedTags.has(id) && listed(id));
 
 const copy = {
   en: {
@@ -170,7 +173,7 @@ const roundsHaystack = (r: (typeof rounds)[number]) => fold([
             <h2><a href={detailHref(r.slug)}>{r.name[lang]}</a></h2>
             <span class="meta">{r.specs.size[lang]}</span>
             <ul class="pc-tags">
-              {r.tags.map((id) => <li>{TAGS[id][lang]}</li>)}
+              {r.tags.filter(listed).map((id) => <li>{TAGS[id][lang]}</li>)}
             </ul>
             <div class="pc-actions">
               <a class="pc-open btn btn-primary" href={r.pdf[lang]} download data-track="pdf_download">{copy.pdf}</a>
@@ -191,7 +194,7 @@ const roundsHaystack = (r: (typeof rounds)[number]) => fold([
             <h2><a href={detailHref(p.slug)}>{p.name}</a></h2>
             <span class="meta">{p.meta[lang]}</span>
             <ul class="pc-tags">
-              {p.tags.map((id) => <li>{TAGS[id][lang]}</li>)}
+              {p.tags.filter(listed).map((id) => <li>{TAGS[id][lang]}</li>)}
             </ul>
             <div class="pc-actions">
               <OpenInApp fileUrl={p.deepLinkTarget} label={copy.openInApp} campaign={`catalog_${p.slug}`} pattern={p.slug} class="pc-open" />
