@@ -323,6 +323,7 @@ const roundsHaystack = (r: (typeof rounds)[number]) => fold([
     scroll-margin-top: calc(var(--header-h) + 1.5rem);
   }
   .pattern-card {
+    position: relative;
     display: flex; flex-direction: column;
     background: var(--surface); border: 1px solid var(--line);
     border-radius: var(--r-lg); padding: 1rem; box-shadow: var(--shadow-sm);
@@ -348,7 +349,12 @@ const roundsHaystack = (r: (typeof rounds)[number]) => fold([
   .pc-body { display: flex; flex-direction: column; flex: 1; margin-top: 0.9rem; }
   .pc-body h2 { font-size: var(--fs-md); margin-bottom: 0.2rem; }
   .pc-body h2 a { color: var(--ink); }
-  .pc-body h2 a:hover { color: var(--clay); }
+  .pc-body h2 a:hover, .pattern-card:hover .pc-body h2 a { color: var(--clay); }
+  /* The title's link is stretched over the whole card, so a click anywhere on
+     it opens the pattern. The buttons sit above it and keep their own action. */
+  .pc-body h2 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .pc-body h2 a:focus-visible { outline: none; }
+  .pattern-card:has(h2 a:focus-visible) { outline: 2px solid var(--clay); outline-offset: 3px; }
   .pc-body .meta { font-size: 0.85rem; color: var(--ink-faint); }
 
   .pc-tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.7rem 0 0; }
@@ -359,6 +365,7 @@ const roundsHaystack = (r: (typeof rounds)[number]) => fold([
   }
 
   .pc-actions { margin-top: auto; padding-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .pc-actions > :global(*) { position: relative; z-index: 1; }
   .pc-actions :global(.pc-open) { width: 100%; padding: 0.7em 1em; font-size: 0.92rem; }
   .pc-details {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
