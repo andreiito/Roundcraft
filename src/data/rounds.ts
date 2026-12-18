@@ -1,4 +1,5 @@
 import type { Lang } from '../i18n/utils';
+import type { TagId } from './patterns';
 
 /** Patterns worked in rounds (coasters, appliqués, amigurumi pieces): no
  *  .rcpattern, no grid, so they live apart from the tapestry catalog in
@@ -15,6 +16,7 @@ export interface RoundsSiteCopy { seoTitle: string; seoDesc: string; subtitle: s
 export interface RoundsPattern {
   slug: string;
   name: L10n;
+  tags: TagId[];
   fandom?: L10n & { disclaimer: L10n };
   specs: { difficulty: number; time?: L10n; size: L10n; hook: string; terms: L10n };
   yarns: { id: string; hex: string; name: L10n; amount?: L10n }[];

@@ -1,6 +1,7 @@
 {
   "slug": "paopu-fruit",
   "kind": "rounds",
+  "tags": ["beginner", "decor"],
   "name": {
     "en": "Paopu Fruit Coaster",
     "es": "Posavasos Fruta Paopu"
@@ -287,8 +288,8 @@
     ]
   },
   "links": {
-    "page": "https://getroundcraft.com/patterns/paopu-fruit.html",
-    "pageEs": "https://getroundcraft.com/es/patterns/paopu-fruit.html",
+    "page": "https://getroundcraft.com/patterns/paopu-fruit",
+    "pageEs": "https://getroundcraft.com/es/patterns/paopu-fruit",
     "handle": "@naredcraft",
     "social": "https://www.instagram.com/naredcraft/",
     "etsy": "https://naredcraft.etsy.com"

@@ -4,12 +4,19 @@ import OpenInApp from './OpenInApp.astro';
 import DeviceFrame from './DeviceFrame.astro';
 import { useTranslations, localizedPath, type Lang } from '../i18n/utils';
 import { playUrl } from '../data/site';
-import { patterns, activeTags, chartAlt, TAGS } from '../data/patterns';
+import { patterns, chartAlt, TAGS, type TagId } from '../data/patterns';
+import { roundsPatterns } from '../data/rounds';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const tt = useTranslations(lang);
-const tags = activeTags(patterns);
+/** Patterns worked in rounds (coasters, appliqués) have no chart to open in the
+ *  app, so their card offers the PDF instead. Newest first, ahead of the
+ *  tapestry catalog, whose order comes from order.json. */
+const rounds = [...roundsPatterns].sort((a, b) => b.site.publishedAt.localeCompare(a.site.publishedAt));
+const total = patterns.length + rounds.length;
+const usedTags = new Set<string>([...patterns.flatMap((p) => p.tags), ...rounds.flatMap((r) => r.tags)]);
+const tags = (Object.keys(TAGS) as TagId[]).filter((id) => usedTags.has(id));
 
 const copy = {
   en: {
@@ -29,6 +36,7 @@ const copy = {
     shown: 'Showing {shown} of {total}',
     free: 'Free',
     openInApp: 'Open in RoundCraft',
+    pdf: 'Free PDF',
     details: 'Pattern details',
     appTitle: 'The app behind the patterns',
     appPitch: 'Follow any chart stitch by stitch with the built-in tapestry counter, then time and price your finished piece.',
@@ -52,6 +60,7 @@ const copy = {
     shown: 'Mostrando {shown} de {total}',
     free: 'Gratis',
     openInApp: 'Abrir en RoundCraft',
+    pdf: 'PDF gratis',
     details: 'Ver el patrón',
     appTitle: 'La app detrás de los patrones',
     appPitch: 'Sigue cualquier chart punto por punto con el contador tapestry integrado, luego cronometra y cotiza tu pieza terminada.',
@@ -95,6 +104,12 @@ const haystack = (slug: string) => {
   const tagWords = p.tags.flatMap((t) => [t, TAGS[t].en, TAGS[t].es]);
   return fold([p.name, p.slug.replace(/-/g, ' '), ...fromLocales, ...tagWords].join(' '));
 };
+
+const roundsHaystack = (r: (typeof rounds)[number]) => fold([
+  r.name.en, r.name.es, r.slug.replace(/-/g, ' '),
+  ...(['en', 'es'] as const).flatMap((l) => [r.site[l].subtitle, r.site[l].about, r.site[l].seoDesc]),
+  ...r.tags.flatMap((t) => [t, TAGS[t].en, TAGS[t].es]),
+].join(' '));
 ---
 <section class="section">
   <div class="wrap">
@@ -138,13 +153,34 @@ const haystack = (slug: string) => {
 
       <p class="count" id="pattern-count" aria-live="polite"
         data-one={copy.countOne} data-many={copy.countMany}>
-        {patterns.length === 1 ? copy.countOne : copy.countMany.replace('{n}', String(patterns.length))}
+        {total === 1 ? copy.countOne : copy.countMany.replace('{n}', String(total))}
       </p>
     </div>
 
     <div class="pattern-grid" id="pattern-grid" data-per-page={PER_PAGE} data-reveal>
-      {patterns.map((p, i) => (
+      {rounds.map((r, i) => (
         <article class="pattern-card" hidden={i >= PER_PAGE}
+          data-slug={r.slug} data-tags={r.tags.join(' ')} data-text={roundsHaystack(r)}>
+          <a class="pc-media" href={detailHref(r.slug)}>
+            <span class="pill-tag free">{copy.free}</span>
+            <img class="photo" src={r.photo} width="788" height="1400" loading="lazy" decoding="async"
+              alt={r.site[lang].seoTitle} />
+          </a>
+          <div class="pc-body">
+            <h2><a href={detailHref(r.slug)}>{r.name[lang]}</a></h2>
+            <span class="meta">{r.specs.size[lang]}</span>
+            <ul class="pc-tags">
+              {r.tags.map((id) => <li>{TAGS[id][lang]}</li>)}
+            </ul>
+            <div class="pc-actions">
+              <a class="pc-open btn btn-primary" href={r.pdf[lang]} download data-track="pdf_download">{copy.pdf}</a>
+              <a class="pc-details" href={detailHref(r.slug)}>{copy.details} <Icon name="arrow" size={16} /></a>
+            </div>
+          </div>
+        </article>
+      ))}
+      {patterns.map((p, i) => (
+        <article class="pattern-card" hidden={i + rounds.length >= PER_PAGE}
           data-slug={p.slug} data-tags={p.tags.join(' ')} data-text={haystack(p.slug)}>
           <a class="pc-media" href={detailHref(p.slug)}>
             <span class="pill-tag free">{copy.free}</span>
@@ -303,6 +339,7 @@ const haystack = (slug: string) => {
     background: var(--surface-2);
     border-radius: var(--r-sm); border: 1px solid var(--line);
   }
+  .pc-media img.photo { object-fit: cover; object-position: center 46%; }
   .pc-media .free { position: absolute; top: 0.6rem; left: 0.6rem; background: var(--clay-deep); color: #fff; }
 
   .pc-body { display: flex; flex-direction: column; flex: 1; margin-top: 0.9rem; }
