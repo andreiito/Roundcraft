@@ -1,0 +1,354 @@
+{
+  "slug": "paopu-fruit",
+  "kind": "rounds",
+  "name": {
+    "en": "Paopu Fruit Coaster",
+    "es": "Posavasos Fruta Paopu"
+  },
+  "short": {
+    "en": "Paopu Fruit",
+    "es": "Fruta Paopu"
+  },
+  "piece": {
+    "en": "coaster",
+    "es": "posavasos"
+  },
+  "fandom": {
+    "en": "Inspired by Kingdom Hearts",
+    "es": "Inspirado en Kingdom Hearts",
+    "disclaimer": {
+      "en": "Fan-made pattern, free to use. Not affiliated with or endorsed by Square Enix or Disney.",
+      "es": "Patrón hecho por fans, gratis. Sin relación ni respaldo de Square Enix o Disney."
+    }
+  },
+  "hooks": {
+    "en": [
+      "Share one with your favorite person",
+      "A star you can put your coffee on",
+      "Only 5 rounds"
+    ],
+    "es": [
+      "Compártelo con tu persona favorita",
+      "Una estrella para tu café",
+      "Solo 5 rondas"
+    ]
+  },
+  "photo": "photos/finished-coaster.jpg",
+  "specs": {
+    "difficulty": 1,
+    "size": {
+      "en": "about 12 cm (4¾ in) point to point",
+      "es": "unos 12 cm de punta a punta"
+    },
+    "hook": "5 mm (H-8)",
+    "terms": {
+      "en": "US terms",
+      "es": "Términos latinoamericanos"
+    }
+  },
+  "yarns": [
+    {
+      "id": "A",
+      "hex": "#E9D96A",
+      "name": {
+        "en": "Yellow",
+        "es": "Amarillo"
+      }
+    },
+    {
+      "id": "B",
+      "hex": "#3FAE49",
+      "name": {
+        "en": "Green",
+        "es": "Verde"
+      }
+    }
+  ],
+  "materials": {
+    "en": [
+      "Worsted / weight 4 cotton or acrylic in yellow and green",
+      "5 mm crochet hook",
+      "Stitch marker",
+      "Tapestry needle and scissors"
+    ],
+    "es": [
+      "Estambre semigrueso (grosor 4), algodón o acrílico, amarillo y verde",
+      "Ganchillo de 5 mm",
+      "Marcador de puntos",
+      "Aguja lanera y tijeras"
+    ]
+  },
+  "abbreviations": [
+    "mr",
+    "ch",
+    "slst",
+    "sc",
+    "hdc",
+    "dc",
+    "tr",
+    "inc",
+    "st"
+  ],
+  "notes": {
+    "en": [
+      "Worked in joined rounds. The starting chain does not count as a stitch.",
+      "Close every round with a sl st into the first stitch.",
+      "(…) x5 means repeat what is inside the parentheses 5 times.",
+      "The number in brackets at the end is the stitch count for that round."
+    ],
+    "es": [
+      "Se teje en rondas cerradas. La cadena del inicio no cuenta como punto.",
+      "Cierra cada ronda con 1 pd en el primer punto.",
+      "(…) x5 quiere decir: repite lo de dentro del paréntesis 5 veces.",
+      "El número entre paréntesis al final es el total de puntos de esa ronda."
+    ]
+  },
+  "parts": [
+    {
+      "id": "star",
+      "title": {
+        "en": "Star",
+        "es": "Estrella"
+      },
+      "yarn": "A",
+      "intro": {
+        "en": "Start with a magic ring.",
+        "es": "Empieza con un anillo mágico."
+      },
+      "steps": [
+        {
+          "label": "R1",
+          "en": "ch 2, 10 dc in the ring, sl st",
+          "es": "2 cad, 10 pa en el anillo, pd",
+          "count": "10"
+        },
+        {
+          "label": "R2",
+          "en": "ch 2, inc in every st, sl st",
+          "es": "2 cad, aum en cada pt, pd",
+          "count": "20"
+        },
+        {
+          "label": "R3",
+          "en": "ch 2, (dc 1, inc) x10, sl st",
+          "es": "2 cad, (1 pa, aum) x10, pd",
+          "count": "30"
+        },
+        {
+          "label": "R4",
+          "en": "ch 2, (dc 2, inc) x10, sl st",
+          "es": "2 cad, (2 pa, aum) x10, pd",
+          "count": "40"
+        },
+        {
+          "label": "R5",
+          "en": "ch 1, (sc 1, hdc inc, dc inc, tr inc, ch 1, tr inc, dc inc, hdc inc, sc 1) x5, sl st",
+          "es": "1 cad, (1 pb, aum de mpa, aum de pa, aum de pad, 1 cad, aum de pad, aum de pa, aum de mpa, 1 pb) x5, pd",
+          "count": "70",
+          "highlight": true,
+          "note": {
+            "en": "Each repeat makes one point. The ch 1 in the middle is its tip.",
+            "es": "Cada repetición hace una punta. La cad del centro es su pico."
+          }
+        }
+      ],
+      "end": {
+        "en": "Fasten off and weave in the end.",
+        "es": "Corta el hilo y esconde la hebra."
+      },
+      "chart": {
+        "type": "rounds",
+        "rounds": [
+          {
+            "open": "ch2",
+            "seq": "dc x10",
+            "close": "slst"
+          },
+          {
+            "open": "ch2",
+            "seq": "dc2 x10",
+            "close": "slst"
+          },
+          {
+            "open": "ch2",
+            "seq": "(dc, dc2) x10",
+            "close": "slst"
+          },
+          {
+            "open": "ch2",
+            "seq": "(dc, dc, dc2) x10",
+            "close": "slst"
+          },
+          {
+            "open": "ch1",
+            "seq": "(sc, hdc2, dc2, tr2, ch, tr2, dc2, hdc2, sc) x5",
+            "close": "slst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leaves",
+      "title": {
+        "en": "Leaves (one piece)",
+        "es": "Hojas (una sola pieza)"
+      },
+      "yarn": "B",
+      "intro": {
+        "en": "Both leaves are one piece: make the first, slip stitch back down its middle, then chain and go straight into the second.",
+        "es": "Las dos hojas son una sola pieza: teje la primera, regresa con pd por el centro y sin cortar haz las cadenas de la segunda."
+      },
+      "steps": [
+        {
+          "label": "Leaf 1",
+          "labelEs": "Hoja 1",
+          "en": "ch 7, starting in the 2nd ch from hook: sc, hdc, dc 2, hdc, 3 sc in the last ch, then along the other side of the chain: hdc, dc 2, hdc, sc",
+          "es": "7 cad, empezando en la 2ª cad desde el ganchillo: pb, mpa, 2 pa, mpa, 3 pb en la última cad, y por el otro lado de la cadena: mpa, 2 pa, mpa, pb",
+          "count": "13"
+        },
+        {
+          "label": "Vein",
+          "labelEs": "Vena",
+          "en": "sl st along the middle of the leaf, over the foundation chain, until no middle stitches are left",
+          "es": "pd por el centro de la hoja, sobre la cadena base, hasta que no queden puntos en medio",
+          "note": {
+            "en": "This draws the vein and brings the yarn back to the round end, where leaf 2 starts.",
+            "es": "Esto dibuja la vena y regresa el hilo al lado redondo, donde empieza la hoja 2."
+          }
+        },
+        {
+          "label": "Leaf 2",
+          "labelEs": "Hoja 2",
+          "en": "ch 8, starting in the 2nd ch from hook: sc, hdc, dc 2, hdc, 3 sc in the next ch, then along the other side: hdc, dc 2, hdc, sc, sl st",
+          "es": "8 cad, empezando en la 2ª cad desde el ganchillo: pb, mpa, 2 pa, mpa, 3 pb en la siguiente cad, y por el otro lado: mpa, 2 pa, mpa, pb, pd",
+          "count": "13",
+          "highlight": true,
+          "note": {
+            "en": "The 1 ch left over is the join between the two leaves.",
+            "es": "La cad que sobra es la unión entre las dos hojas."
+          }
+        }
+      ],
+      "end": {
+        "en": "Fasten off, leaving a 20 cm (8 in) tail for sewing.",
+        "es": "Corta dejando una hebra de 20 cm para coser."
+      },
+      "chart": {
+        "type": "leaves",
+        "angle": 24,
+        "leaves": [
+          {
+            "chain": 7,
+            "sideA": "sc, hdc, dc, dc, hdc",
+            "tip": "sc3",
+            "sideB": "hdc, dc, dc, hdc, sc",
+            "vein": true
+          },
+          {
+            "chain": 8,
+            "join": 1,
+            "sideA": "sc, hdc, dc, dc, hdc",
+            "tip": "sc3",
+            "sideB": "hdc, dc, dc, hdc, sc",
+            "close": "slst"
+          }
+        ]
+      }
+    }
+  ],
+  "assembly": {
+    "en": [
+      "Pick the point you want on top: its tip is the ch 1 from round 5.",
+      "Sew the join between the two leaves onto that tip, with the leaves open in a V.",
+      "Weave in every end on the back, so the coaster looks clean on both sides."
+    ],
+    "es": [
+      "Elige la punta que irá arriba: su pico es la cad de la ronda 5.",
+      "Cose la unión entre las dos hojas sobre ese pico, con las hojas abiertas en V.",
+      "Esconde todas las hebras por el revés para que quede limpio de los dos lados."
+    ]
+  },
+  "tips": {
+    "en": [
+      "Block it flat: pin the five points, mist with water and let it dry.",
+      "Cotton yarn holds up best under a hot mug."
+    ],
+    "es": [
+      "Bloquéalo plano: fija las cinco puntas con alfileres, rocía agua y deja secar.",
+      "El algodón aguanta mejor una taza caliente."
+    ]
+  },
+  "variations": {
+    "en": [
+      "Make a pair: one for you, one for your person."
+    ],
+    "es": [
+      "Teje un par: uno para ti y otro para tu persona."
+    ]
+  },
+  "links": {
+    "page": "https://getroundcraft.com/patterns/paopu-fruit.html",
+    "pageEs": "https://getroundcraft.com/es/patterns/paopu-fruit.html",
+    "handle": "@naredcraft",
+    "social": "https://www.instagram.com/naredcraft/",
+    "etsy": "https://naredcraft.etsy.com"
+  },
+  "theme": {
+    "seed": "paopu-fruit",
+    "display": "Gochi Hand",
+    "paper": "grid",
+    "sticker": "tape",
+    "cover": "notebook"
+  },
+  "crops": {
+    "piece": [
+      0.05,
+      0.2,
+      0.9,
+      0.56
+    ],
+    "leaves": [
+      0.27,
+      0.235,
+      0.41,
+      0.135
+    ],
+    "wide": [
+      0.0,
+      0.235,
+      1.0,
+      0.5
+    ]
+  },
+  "lore": {
+    "en": "The legend says: share one with someone and your destinies stay linked. So make two.",
+    "es": "Dice la leyenda: si compartes una con alguien, sus destinos quedan unidos. Así que teje dos."
+  },
+  "site": {
+    "publishedAt": "2026-12-18",
+    "en": {
+      "seoTitle": "Paopu Fruit Coaster: Free Crochet Pattern | RoundCraft",
+      "seoDesc": "Free crochet pattern for a Paopu Fruit coaster from Kingdom Hearts: a yellow star with two green leaves, 5 rounds, beginner friendly. Chart and PDF.",
+      "subtitle": "Inspired by Kingdom Hearts · 2 colors · beginner",
+      "about": "The star-shaped Paopu Fruit from Kingdom Hearts, made into a coaster: a flat yellow star with two small green leaves sewn onto the top point. Two colors, worked in joined rounds of double crochet, and the fifth round builds the five points with taller and taller stitches. It comes out about 12 cm across. Make two: one under your mug and one for the person you would share it with.",
+      "bullets": [
+        "Round-by-round written pattern with a stitch count for every round",
+        "Stitch chart for the star and for the leaves",
+        "Step-by-step assembly for the leaves",
+        "Printable PDF, US Letter, in English and Spanish"
+      ]
+    },
+    "es": {
+      "seoTitle": "Posavasos Fruta Paopu: Patrón de Crochet Gratis | RoundCraft",
+      "seoDesc": "Patrón de crochet gratis del posavasos Fruta Paopu de Kingdom Hearts: estrella amarilla con dos hojas verdes, 5 rondas, principiante. Diagrama y PDF.",
+      "subtitle": "Inspirado en Kingdom Hearts · 2 colores · principiante",
+      "about": "La fruta Paopu en forma de estrella de Kingdom Hearts, convertida en posavasos: una estrella amarilla plana con dos hojitas verdes cosidas en la punta de arriba. Dos colores, en rondas cerradas de punto alto, y la quinta ronda levanta las cinco puntas con puntos cada vez más altos. Mide unos 12 cm de ancho. Teje dos: uno para tu taza y otro para la persona con quien la compartirías.",
+      "bullets": [
+        "Patrón escrito ronda por ronda con el total de puntos de cada una",
+        "Diagrama de puntos de la estrella y de las hojas",
+        "Armado de las hojas paso a paso",
+        "PDF imprimible, tamaño carta, en español e inglés"
+      ]
+    }
+  }
+}

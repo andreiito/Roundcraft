@@ -1,0 +1,145 @@
+---
+import Icon from './Icon.astro';
+import { localizedPath, type Lang } from '../i18n/utils';
+import { playUrl } from '../data/site';
+import { STITCH_ABBR, type RoundsPattern } from '../data/rounds';
+
+interface Props { lang: Lang; pattern: RoundsPattern; }
+const { lang, pattern: p } = Astro.props;
+const S = p.site[lang];
+const catalog = `${localizedPath('/patterns', lang)}/`;
+const yarnOf = (id: string) => p.yarns.find((y) => y.id === id)!;
+const fileBase = `${p.name.en} by NaredCraft`;
+
+const ui = {
+  en: { back: 'All free patterns', about: 'About this pattern', download: 'Download the free PDF', pdfEn: 'Download PDF, English', pdfEs: 'Download PDF, Spanish',
+        need: "You'll need", abbr: 'Abbreviations', read: 'Before you start', chartAlt: (t: string) => `Crochet stitch chart for the ${t.toLowerCase()} of the ${p.name.en}`,
+        assembly: 'Putting it together', tips: 'Tips', appTitle: 'Count your rounds with RoundCraft', appPitch: 'A free row counter for crochet: one tap per round, with the pattern open next to it.', play: 'Get it on Google Play',
+        hook: 'Hook', size: 'Size', time: 'Time', photoAlt: `${p.name.en}: a yellow crochet star with two green leaves on top` },
+  es: { back: 'Todos los patrones gratis', about: 'Sobre este patrón', download: 'Descarga el PDF gratis', pdfEn: 'Descargar PDF, Inglés', pdfEs: 'Descargar PDF, Español',
+        need: 'Necesitas', abbr: 'Abreviaturas', read: 'Antes de empezar', chartAlt: (t: string) => `Diagrama de puntos de crochet: ${t.toLowerCase()} del ${p.name.es}`,
+        assembly: 'Armado', tips: 'Tips', appTitle: 'Cuenta tus rondas con RoundCraft', appPitch: 'Un contador de vueltas gratis para crochet: un toque por ronda, con el patrón abierto al lado.', play: 'Descárgala en Google Play',
+        hook: 'Ganchillo', size: 'Tamaño', time: 'Tiempo', photoAlt: `${p.name.es}: estrella amarilla tejida a crochet con dos hojas verdes arriba` },
+}[lang];
+---
+<section class="section">
+  <div class="wrap wrap-narrow">
+    <nav class="crumb" data-reveal><a href={catalog}><Icon name="arrow" size={15} class="flip" /> {ui.back}</a></nav>
+
+    <header class="pd-head" data-reveal>
+      <h1>{p.name[lang]}</h1>
+      <p class="muted">{S.subtitle}</p>
+    </header>
+
+    <img class="rp-hero" src={p.photo} width="788" height="1400" loading="eager" decoding="async" alt={ui.photoAlt} data-reveal />
+
+    <div class="pd-block card" data-reveal>
+      <h2>{ui.about}</h2>
+      <p>{S.about}</p>
+      <ul class="check-list">{S.bullets.map((b) => <li><Icon name="check" size={18} /> {b}</li>)}</ul>
+    </div>
+
+    <div class="pd-block card" data-reveal>
+      <h2>{ui.download}</h2>
+      <div class="dl-row">
+        <a class="btn btn-ghost" href={p.pdf.en} download={`${fileBase} (EN).pdf`} data-track="pdf_download" data-track-pattern={p.slug}><Icon name="arrow" size={17} /> {ui.pdfEn}</a>
+        <a class="btn btn-ghost" href={p.pdf.es} download={`${fileBase} (ES).pdf`} data-track="pdf_download" data-track-pattern={p.slug}><Icon name="arrow" size={17} /> {ui.pdfEs}</a>
+      </div>
+      {p.fandom && <p class="muted note">{p.fandom.disclaimer[lang]}</p>}
+    </div>
+
+    <div class="pd-block card" data-reveal>
+      <h2>{ui.need}</h2>
+      <div class="yarns">
+        {p.yarns.map((y) => <div class="yarn"><span class="dot" style={`background:${y.hex}`}></span><b>{y.name[lang]}</b> {y.amount && <span class="muted">{y.amount[lang]}</span>}</div>)}
+      </div>
+      <ul class="plain">{p.materials[lang].map((m) => <li>{m}</li>)}</ul>
+      <dl class="specs">
+        <dt>{ui.hook}</dt><dd>{p.specs.hook}</dd>
+        <dt>{ui.size}</dt><dd>{p.specs.size[lang]}</dd>
+        {p.specs.time && <><dt>{ui.time}</dt><dd>{p.specs.time[lang]}</dd></>}
+      </dl>
+    </div>
+
+    <div class="pd-block card" data-reveal>
+      <h2>{ui.read}</h2>
+      <ul class="plain">{p.notes[lang].map((n) => <li>{n}</li>)}</ul>
+      <h3>{ui.abbr} <span class="muted small">({p.specs.terms[lang]})</span></h3>
+      <dl class="abbr">{STITCH_ABBR[lang].map(([a, m]) => <><dt>{a}</dt><dd>{m}</dd></>)}</dl>
+    </div>
+
+    {p.parts.map((part) => {
+      const y = yarnOf(part.yarn);
+      return (
+        <div class="pd-block card part" data-reveal>
+          <h2><span class="dot" style={`background:${y.hex}`}></span> {part.title[lang]}</h2>
+          {part.intro && <p class="intro">♥ {part.intro[lang]}</p>}
+          <ol class="rounds">
+            {part.steps.map((s) => (
+              <li>
+                <span class="lbl">{lang === 'es' ? (s.labelEs ?? s.label) : s.label}</span>
+                <span>{s[lang]}{s.count && <> <span class="count">({lang === 'es' ? (s.countEs ?? s.count) : s.count})</span></>}
+                  {s.note && <span class="note-line">→ {s.note[lang]}</span>}</span>
+              </li>
+            ))}
+          </ol>
+          {part.end && <p class="end">→ {part.end[lang]}</p>}
+          <img class="chart" src={p.charts[part.id]} alt={ui.chartAlt(part.title.en)} loading="lazy" decoding="async" />
+        </div>
+      );
+    })}
+
+    <div class="pd-block card" data-reveal>
+      <h2>{ui.assembly}</h2>
+      <ol class="steps">{p.assembly[lang].map((s) => <li>{s}</li>)}</ol>
+      <h3>{ui.tips}</h3>
+      <ul class="plain">{p.tips[lang].map((s) => <li>{s}</li>)}</ul>
+    </div>
+
+    <div class="pd-block app-cta" data-reveal>
+      <h2>{ui.appTitle}</h2>
+      <p class="lede">{ui.appPitch}</p>
+      <a class="btn btn-primary" href={playUrl(`pattern_${p.slug}`)} target="_blank" rel="noopener" data-track="play_store" data-track-pattern={p.slug}>{ui.play}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .crumb { margin-bottom: 1.4rem; }
+  .crumb a { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ink-soft); font-weight: 500; font-size: 0.95rem; }
+  .crumb a:hover { color: var(--clay); }
+  .crumb :global(.flip) { transform: rotate(180deg); }
+  .pd-head { margin-bottom: 1.6rem; }
+  .pd-head h1 { font-size: var(--fs-xl); margin-bottom: 0.4rem; }
+  .rp-hero { width: 100%; max-width: 380px; height: auto; margin: 0 auto 1.4rem; border-radius: var(--r-lg); border: 1px solid var(--line); box-shadow: var(--shadow-md); display: block; }
+  .pd-block { padding: 1.5rem 1.7rem; margin-bottom: 1.4rem; }
+  .pd-block h2 { font-size: var(--fs-md); margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+  .pd-block h3 { font-size: 1rem; margin: 1.2rem 0 0.6rem; }
+  .pd-block p { color: var(--ink-soft); }
+  .check-list { list-style: none; padding: 0; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .check-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.96rem; }
+  .check-list :global(.icon) { color: var(--clay); flex: none; margin-top: 2px; }
+  .dl-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.7rem; }
+  .dl-row .btn { justify-content: center; }
+  .note { margin-top: 1rem; font-size: 0.85rem; }
+  .dot { display: inline-block; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 2px solid var(--ink); flex: none; }
+  .yarns { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.9rem; }
+  .yarn { display: flex; align-items: center; gap: 0.55rem; }
+  .plain { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; color: var(--ink); }
+  .specs, .abbr { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; margin-top: 1rem; }
+  .specs dt, .abbr dt { font-weight: 700; }
+  .specs dd, .abbr dd { margin: 0; color: var(--ink-soft); }
+  .small { font-size: 0.8rem; font-weight: 400; }
+  .intro { font-weight: 600; color: var(--ink) !important; margin-bottom: 0.6rem; }
+  .rounds { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+  .rounds li { display: grid; grid-template-columns: 4.2rem 1fr; gap: 0.6rem; line-height: 1.5; }
+  .rounds .lbl { font-weight: 800; color: var(--clay-deep); }
+  .count { font-weight: 800; background: var(--bg-tint); border-radius: 6px; padding: 0 0.3rem; white-space: nowrap; }
+  .note-line { display: block; font-size: 0.9rem; color: var(--ink-soft); }
+  .end { margin-top: 0.8rem; font-weight: 600; }
+  .chart { display: block; width: 100%; max-width: 520px; margin: 1.2rem auto 0; background: #fff; border-radius: var(--r-lg); border: 1px dashed var(--line); padding: 0.8rem; }
+  .steps { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .app-cta { text-align: center; padding: 2rem; background: var(--bg-tint); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .app-cta h2 { justify-content: center; margin-bottom: 0.6rem; }
+  .app-cta .lede { max-width: 46ch; margin: 0 auto 1.4rem; }
+</style>

@@ -1,14 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PatternDetail from '../../components/PatternDetail.astro';
+import RoundsPatternDetail from '../../components/RoundsPatternDetail.astro';
 import { patterns } from '../../data/patterns';
+import { roundsPatterns } from '../../data/rounds';
 
 export function getStaticPaths() {
-  return patterns.map((p) => ({ params: { slug: p.slug }, props: { pattern: p } }));
+  return [
+    ...patterns.map((p) => ({ params: { slug: p.slug }, props: { pattern: p, rounds: undefined } })),
+    ...roundsPatterns.map((r) => ({ params: { slug: r.slug }, props: { pattern: undefined, rounds: r } })),
+  ];
 }
-const { pattern } = Astro.props;
-const L = pattern.locales.en;
+const { pattern, rounds } = Astro.props;
 ---
-<Base title={L.seoTitle} description={L.seoDesc} lang="en" ogImage={pattern.ogImage}>
-  <PatternDetail lang="en" pattern={pattern} />
-</Base>
+{pattern && (
+  <Base title={pattern.locales.en.seoTitle} description={pattern.locales.en.seoDesc} lang="en" ogImage={pattern.ogImage}>
+    <PatternDetail lang="en" pattern={pattern} />
+  </Base>
+)}
+{rounds && (
+  <Base title={rounds.site.en.seoTitle} description={rounds.site.en.seoDesc} lang="en" ogImage={rounds.pinImage}>
+    <RoundsPatternDetail lang="en" pattern={rounds} />
+  </Base>
+)}
